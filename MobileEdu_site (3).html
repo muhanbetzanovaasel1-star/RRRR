@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MobileEdu — Мобильді қосымша жасаудың негіздері</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFD600;
+  --yellow-light: #FFF176;
+  --yellow-dark: #F9A825;
+  --blue: #1565C0;
+  --blue-mid: #1976D2;
+  --blue-light: #42A5F5;
+  --blue-sky: #E3F2FD;
+  --dark: #0A1628;
+  --dark2: #0D1F3C;
+  --white: #FFFFFF;
+  --gray: #B0BEC5;
+  --gray-light: #F4F7FA;
+  --text: #1A2340;
+  --success: #00C853;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(21,101,192,0.15);
+  --shadow-lg: 0 20px 60px rgba(21,101,192,0.25);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ======================== NAVIGATION ======================== */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(10,22,40,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid var(--yellow);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 15px rgba(255,214,0,0.4);
+}
+.nav-logo-text {
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.5px;
+}
+.nav-logo-text span { color: var(--yellow); }
+.nav-links {
+  display: flex; gap: 6px; align-items: center; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.nav-links a:hover { color: var(--yellow); background: rgba(255,214,0,0.1); }
+.nav-auth {
+  display: flex; gap: 10px;
+}
+.btn-nav-login {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  padding: 9px 22px;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+}
+.btn-nav-login:hover { border-color: var(--yellow); color: var(--yellow); }
+.btn-nav-register {
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  border: none;
+  color: var(--dark);
+  padding: 9px 22px;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(255,214,0,0.35);
+}
+.btn-nav-register:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,214,0,0.5); }
+
+/* ======================== HERO ======================== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--dark) 0%, var(--dark2) 40%, #0D2B5E 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,214,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,214,0,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-glow1 {
+  position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(21,101,192,0.35) 0%, transparent 70%);
+  top: -200px; right: -100px; border-radius: 50%;
+}
+.hero-glow2 {
+  position: absolute; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,214,0,0.12) 0%, transparent 70%);
+  bottom: -100px; left: -50px; border-radius: 50%;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,214,0,0.12);
+  border: 1px solid rgba(255,214,0,0.3);
+  color: var(--yellow);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.hero-title .highlight {
+  color: var(--yellow);
+  position: relative;
+}
+.hero-subtitle {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--blue-light);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.hero-desc {
+  color: rgba(255,255,255,0.65);
+  font-size: 1rem;
+  max-width: 620px;
+  margin: 0 auto 44px;
+  line-height: 1.7;
+}
+.hero-stats {
+  display: flex; gap: 40px; justify-content: center;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--yellow);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+.hero-cta {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  color: var(--dark);
+  border: none;
+  padding: 16px 40px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.3s;
+  box-shadow: 0 8px 30px rgba(255,214,0,0.4);
+  letter-spacing: 0.3px;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,214,0,0.55); }
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.25);
+  padding: 16px 40px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--blue-light); color: var(--blue-light); transform: translateY(-3px); }
+
+/* ======================== SECTIONS ======================== */
+.section {
+  padding: 90px 40px;
+}
+.section-header {
+  text-align: center; margin-bottom: 64px;
+}
+.section-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(255,214,0,0.15), rgba(21,101,192,0.1));
+  border: 1px solid rgba(255,214,0,0.3);
+  color: var(--yellow-dark);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+.section-title span { color: var(--blue-mid); }
+.section-desc {
+  color: #5C6B80;
+  font-size: 1rem;
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ======================== FEATURES ======================== */
+.features-bg { background: var(--gray-light); }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.feature-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  border: 1px solid rgba(21,101,192,0.08);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--yellow), var(--blue-light));
+}
+.feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.feature-icon {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, rgba(255,214,0,0.15), rgba(21,101,192,0.1));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+.feature-title {
+  font-weight: 700; font-size: 1.05rem;
+  color: var(--dark); margin-bottom: 10px;
+}
+.feature-desc { color: #6B7A8D; font-size: 0.88rem; line-height: 1.65; }
+
+/* ======================== CURRICULUM ======================== */
+.curriculum-bg { background: var(--dark); }
+.curriculum-bg .section-title { color: var(--white); }
+.curriculum-bg .section-desc { color: rgba(255,255,255,0.6); }
+.curriculum-bg .section-tag { color: var(--yellow); }
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.module-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.module-card:hover {
+  border-color: var(--yellow);
+  background: rgba(255,214,0,0.05);
+  transform: translateY(-4px);
+}
+.module-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--yellow);
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+.module-title {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.module-meta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.module-tag {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.06);
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+.module-tag.yellow { color: var(--yellow); background: rgba(255,214,0,0.1); }
+.module-tag.blue { color: var(--blue-light); background: rgba(66,165,245,0.1); }
+
+/* ======================== LECTURE PAGE ======================== */
+#app-view {
+  display: none;
+  padding-top: 70px;
+  min-height: 100vh;
+}
+.app-header {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  padding: 40px;
+  border-bottom: 2px solid var(--yellow);
+}
+.app-breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.app-breadcrumb span { color: var(--yellow); }
+.app-header h1 {
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+  max-width: 800px;
+}
+.app-header-meta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.app-meta-tag {
+  display: flex; align-items: center; gap: 6px;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.app-meta-tag .dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot-yellow { background: var(--yellow); }
+.dot-blue { background: var(--blue-light); }
+.dot-green { background: var(--success); }
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: calc(100vh - 70px - 120px);
+}
+
+.sidebar {
+  background: var(--gray-light);
+  border-right: 1px solid rgba(21,101,192,0.12);
+  padding: 24px 0;
+  position: sticky;
+  top: 70px;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
+}
+.sidebar-section { margin-bottom: 8px; }
+.sidebar-section-title {
+  padding: 10px 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8898A9;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.sidebar-item:hover { background: rgba(21,101,192,0.06); border-left-color: var(--blue-mid); }
+.sidebar-item.active {
+  background: rgba(21,101,192,0.1);
+  border-left-color: var(--yellow);
+}
+.sidebar-item-icon { font-size: 1rem; width: 22px; text-align: center; flex-shrink: 0; }
+.sidebar-item-text { font-size: 0.82rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+.sidebar-item.active .sidebar-item-text { color: var(--blue-mid); }
+.sidebar-item-badge {
+  margin-left: auto;
+  background: var(--yellow);
+  color: var(--dark);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 50px;
+}
+
+.content-area {
+  padding: 48px;
+  background: var(--white);
+  max-width: 860px;
+}
+
+.lecture-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 24px;
+  border-bottom: 3px solid var(--yellow);
+  padding-bottom: 14px;
+}
+.lecture-content h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue-mid);
+  margin: 32px 0 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.lecture-content h3::before {
+  content: '';
+  display: block;
+  width: 4px; height: 22px;
+  background: var(--yellow);
+  border-radius: 2px;
+}
+.lecture-content p {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: #3D4D60;
+  margin-bottom: 16px;
+}
+.lecture-content ul, .lecture-content ol {
+  margin: 12px 0 18px 20px;
+}
+.lecture-content li {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: #3D4D60;
+  margin-bottom: 6px;
+}
+.info-box {
+  background: linear-gradient(135deg, rgba(21,101,192,0.06), rgba(66,165,245,0.04));
+  border: 1px solid rgba(21,101,192,0.15);
+  border-left: 4px solid var(--blue-mid);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.info-box .ib-title { font-weight: 700; color: var(--blue-mid); margin-bottom: 8px; font-size: 0.9rem; }
+.info-box p { margin: 0; font-size: 0.9rem; }
+.yellow-box {
+  background: linear-gradient(135deg, rgba(255,214,0,0.08), rgba(249,168,37,0.05));
+  border: 1px solid rgba(255,214,0,0.3);
+  border-left: 4px solid var(--yellow);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.yellow-box .ib-title { font-weight: 700; color: var(--yellow-dark); margin-bottom: 8px; font-size: 0.9rem; }
+.code-block {
+  background: var(--dark);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid rgba(255,214,0,0.2);
+}
+.code-block pre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #E8F4FD;
+  line-height: 1.7;
+}
+.code-block pre .kw { color: var(--yellow); }
+.code-block pre .str { color: #98D8C0; }
+.code-block pre .cm { color: #607D8B; }
+
+/* ======================== SEMINAR ======================== */
+.seminar-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 24px;
+  border-bottom: 3px solid var(--blue-mid);
+  padding-bottom: 14px;
+}
+.seminar-content h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 28px 0 12px;
+}
+.task-card {
+  background: var(--white);
+  border: 1px solid rgba(21,101,192,0.15);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+.task-header {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 16px;
+}
+.task-num {
+  width: 42px; height: 42px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.1rem;
+  color: var(--dark);
+}
+.task-title { font-weight: 700; font-size: 1.05rem; color: var(--dark); margin-bottom: 4px; }
+.task-diff {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  letter-spacing: 1px;
+}
+.diff-easy { background: rgba(0,200,83,0.12); color: #00A046; }
+.diff-med { background: rgba(255,214,0,0.15); color: #8B6A00; }
+.diff-hard { background: rgba(21,101,192,0.12); color: var(--blue-mid); }
+.task-body { font-size: 0.92rem; line-height: 1.75; color: #3D4D60; }
+.task-body strong { color: var(--dark); }
+.task-steps {
+  background: var(--gray-light);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 14px;
+}
+.task-steps ol { margin: 0; padding-left: 18px; }
+.task-steps li { font-size: 0.88rem; line-height: 1.7; color: #3D4D60; margin-bottom: 6px; }
+
+/* ======================== QUIZ ======================== */
+.quiz-container {
+  background: var(--gray-light);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin: 32px 0;
+}
+.quiz-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+}
+.quiz-icon {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.quiz-title { font-size: 1.3rem; font-weight: 800; color: var(--dark); }
+.quiz-subtitle { font-size: 0.82rem; color: #6B7A8D; font-weight: 500; margin-top: 2px; }
+.quiz-progress-bar {
+  height: 6px;
+  background: rgba(21,101,192,0.12);
+  border-radius: 50px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+  border-radius: 50px;
+  transition: width 0.4s ease;
+}
+.quiz-question {
+  display: none;
+}
+.quiz-question.active { display: block; }
+.question-text {
+  font-size: 1.0rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.question-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue-mid);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.options-list { display: flex; flex-direction: column; gap: 10px; }
+.option-btn {
+  background: var(--white);
+  border: 2px solid rgba(21,101,192,0.12);
+  border-radius: 12px;
+  padding: 14px 18px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px;
+}
+.option-btn:hover { border-color: var(--blue-mid); background: rgba(21,101,192,0.04); }
+.option-btn.selected { border-color: var(--blue-mid); background: rgba(21,101,192,0.08); color: var(--blue-mid); font-weight: 700; }
+.option-btn.correct { border-color: var(--success); background: rgba(0,200,83,0.08); color: #007B32; font-weight: 700; }
+.option-btn.wrong { border-color: #F44336; background: rgba(244,67,54,0.06); color: #C62828; font-weight: 700; }
+.option-letter {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(21,101,192,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 800; color: var(--blue-mid);
+}
+.quiz-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 24px;
+}
+.btn-quiz-next {
+  background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+  color: var(--white);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.2s;
+}
+.btn-quiz-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(21,101,192,0.35); }
+.btn-quiz-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.quiz-result {
+  display: none;
+  text-align: center; padding: 20px 0;
+}
+.quiz-score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--yellow) var(--pct,0%), rgba(21,101,192,0.12) 0%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(255,214,0,0.25);
+}
+.quiz-score-inner {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.quiz-score-pct { font-size: 1.6rem; font-weight: 900; color: var(--dark); line-height: 1; }
+.quiz-score-label { font-size: 0.65rem; font-weight: 700; color: #6B7A8D; letter-spacing: 1px; }
+.quiz-result-title { font-size: 1.3rem; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+.quiz-result-desc { font-size: 0.9rem; color: #5C6B80; margin-bottom: 24px; }
+.btn-quiz-retry {
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  color: var(--dark); border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  box-shadow: 0 4px 15px rgba(255,214,0,0.3);
+}
+
+/* ======================== MODAL ======================== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(10px);
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 48px;
+  width: 100%; max-width: 480px;
+  box-shadow: 0 40px 100px rgba(10,22,40,0.4);
+  position: relative;
+  animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 36px; height: 36px;
+  background: var(--gray-light);
+  border: none; border-radius: 50%;
+  font-size: 1.1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #6B7A8D; transition: all 0.2s;
+}
+.modal-close:hover { background: rgba(21,101,192,0.1); color: var(--blue-mid); }
+.modal-logo { text-align: center; margin-bottom: 28px; }
+.modal-logo .logo-icon {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 12px;
+  box-shadow: 0 8px 25px rgba(255,214,0,0.4);
+}
+.modal-title { font-size: 1.6rem; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+.modal-subtitle { font-size: 0.85rem; color: #6B7A8D; }
+.modal-tabs {
+  display: flex; gap: 4px;
+  background: var(--gray-light);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 28px;
+}
+.modal-tab {
+  flex: 1; padding: 10px; border: none;
+  background: transparent; border-radius: 9px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem; font-weight: 700;
+  color: #6B7A8D; cursor: pointer; transition: all 0.2s;
+}
+.modal-tab.active { background: var(--white); color: var(--dark); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.form-input {
+  width: 100%;
+  border: 1.5px solid rgba(21,101,192,0.15);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--white);
+  transition: all 0.2s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(21,101,192,0.1); }
+.form-input::placeholder { color: #B0BEC5; }
+.btn-form {
+  width: 100%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+  color: var(--white); border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+  margin-top: 8px;
+  box-shadow: 0 6px 20px rgba(21,101,192,0.35);
+}
+.btn-form:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(21,101,192,0.45); }
+.form-divider {
+  text-align: center; color: #B0BEC5;
+  font-size: 0.8rem; margin: 18px 0;
+  position: relative;
+}
+.form-divider::before, .form-divider::after {
+  content: ''; position: absolute;
+  top: 50%; width: 40%; height: 1px;
+  background: rgba(21,101,192,0.1);
+}
+.form-divider::before { left: 0; }
+.form-divider::after { right: 0; }
+.user-info {
+  display: none;
+  align-items: center; gap: 10px;
+}
+.user-avatar {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.85rem;
+  color: var(--dark);
+}
+.user-name { color: var(--white); font-weight: 600; font-size: 0.85rem; }
+.btn-logout {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ======================== FOOTER ======================== */
+footer {
+  background: var(--dark);
+  border-top: 2px solid rgba(255,214,0,0.3);
+  padding: 50px 40px 30px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+  margin-bottom: 40px;
+}
+.footer-brand-name {
+  font-size: 1.4rem; font-weight: 800; color: var(--white);
+  margin-bottom: 12px;
+}
+.footer-brand-name span { color: var(--yellow); }
+.footer-brand-desc {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.85rem; line-height: 1.7;
+}
+.footer-col-title {
+  color: var(--white); font-weight: 700; font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  color: rgba(255,255,255,0.45);
+  text-decoration: none; font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--yellow); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+}
+.footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+.footer-copy span { color: var(--yellow); }
+
+/* ======================== CONTENT NAV ======================== */
+.content-nav-btns {
+  display: flex; gap: 12px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(21,101,192,0.1);
+}
+.btn-content-nav {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; border: none;
+}
+.btn-prev {
+  background: var(--gray-light);
+  color: var(--text);
+}
+.btn-prev:hover { background: rgba(21,101,192,0.1); color: var(--blue-mid); }
+.btn-next {
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+  color: var(--dark);
+  box-shadow: 0 4px 15px rgba(255,214,0,0.3);
+}
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,214,0,0.45); }
+
+/* ======================== RESPONSIVE ======================== */
+@media (max-width: 900px) {
+  .app-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: 300px; }
+  .content-area { padding: 28px 20px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .section { padding: 60px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .modules-grid { grid-template-columns: 1fr; }
+}
+
+.page-home { display: block; }
+.page-app { display: none; }
+.page-home.hidden, .page-app.hidden { display: none; }
+.page-app.visible { display: block; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+  background: var(--dark);
+  border: 1px solid var(--yellow);
+  border-radius: 12px;
+  padding: 14px 22px;
+  color: var(--white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.progress-completed { color: var(--success); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showHome()">
+    <div class="nav-logo-icon">📱</div>
+    <span class="nav-logo-text">Mobile<span>Edu</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Артықшылықтар</a></li>
+    <li><a href="#curriculum">Бағдарлама</a></li>
+    <li><a href="#" onclick="showHome()">Басты бет</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth">
+    <button class="btn-nav-login" onclick="openModal('login')">Кіру</button>
+    <button class="btn-nav-register" onclick="openModal('register')">Тіркелу</button>
+  </div>
+  <div class="user-info" id="user-info">
+    <div class="user-avatar" id="user-avatar">?</div>
+    <span class="user-name" id="user-name-display"></span>
+    <button class="btn-logout" onclick="logout()">Шығу</button>
+  </div>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="home-page">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Кәсіби курс · 2025</div>
+    <h1 class="hero-title">
+      <span class="highlight">Мобильді</span> қосымша<br>жасаудың негіздері
+    </h1>
+    <p class="hero-subtitle">Нөлден бастап кәсіби деңгейге дейін</p>
+    <p class="hero-desc">
+      15 толыққанды лекция мен 30 практикалық семинар арқылы мобильді разработкаға толық үйрен. 
+      Нақты жобалар жасап, кәсіби деңгейге жет.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num">15</span><span class="hero-stat-label">Лекция</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">30</span><span class="hero-stat-label">Семинар</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">150+</span><span class="hero-stat-label">Сағат</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">450+</span><span class="hero-stat-label">Тест сұрағы</span></div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="openModal('register')">🚀 Оқуды бастау</button>
+      <button class="btn-secondary" onclick="scrollToCurriculum()">📋 Бағдарламаны көру</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-bg" id="features">
+  <div class="section-header">
+    <div class="section-tag">⚡ Неліктен MobileEdu?</div>
+    <h2 class="section-title">Заманауи <span>оқыту</span> тәсілі</h2>
+    <p class="section-desc">Практикалық тапсырмалар мен интерактивті тесттер арқылы білімді нығайт</p>
+  </div>
+  <div class="features-grid" style="max-width:1100px;margin:0 auto;">
+    <div class="feature-card"><div class="feature-icon">🎯</div><div class="feature-title">Структураланған оқыту</div><div class="feature-desc">Әр лекцияның соңында 2 семинар: практикалық тапсырма және тест. Білімді нығайтудың оңтайлы жолы.</div></div>
+    <div class="feature-card"><div class="feature-icon">📱</div><div class="feature-title">Нақты жобалар</div><div class="feature-desc">Оқу барысында шынайы мобильді қосымша жасайсың. Портфолиоға қосуға дайын нәтиже аласың.</div></div>
+    <div class="feature-card"><div class="feature-icon">🏆</div><div class="feature-title">Интерактивті тесттер</div><div class="feature-desc">Әр семинарда 10 сұрақтан тұратын тест. Өзіңнің деңгейіңді нақты анықта және бақыла.</div></div>
+    <div class="feature-card"><div class="feature-icon">🌐</div><div class="feature-title">Қазақ тілінде</div><div class="feature-desc">Барлық мазмұн толығымен қазақ тілінде жазылған. Техникалық терминдер түсіндірмелермен берілген.</div></div>
+    <div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Заманауи технологиялар</div><div class="feature-desc">React Native, Flutter, Kotlin, Swift — ең сұранысқа ие мобильді технологиялар бойынша оқытамыз.</div></div>
+    <div class="feature-card"><div class="feature-icon">🔓</div><div class="feature-title">Тегін тіркелу</div><div class="feature-desc">Тіркелу тегін. Барлық 15 бөлімге толық қолжетімділік алып, өз қарқынмен оқы.</div></div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="section curriculum-bg" id="curriculum">
+  <div class="section-header">
+    <div class="section-tag">📚 Оқу жоспары</div>
+    <h2 class="section-title" style="color:white;">15 Бөлім — <span style="color:var(--yellow)">Толық бағдарлама</span></h2>
+    <p class="section-desc">Мобильді разработканың барлық аспектілерін қамтитын жан-жақты курс</p>
+  </div>
+  <div class="modules-grid" id="modules-grid"></div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="section" style="background:linear-gradient(135deg,var(--dark) 0%,#0D2B5E 100%);text-align:center;">
+  <div class="section-header" style="margin-bottom:0;">
+    <div class="section-tag">🎓 Бүгін бастаңыз</div>
+    <h2 class="section-title" style="color:white;margin-bottom:20px;">Мансабыңызды дамыт<br><span style="color:var(--yellow);">мобильді разработкамен</span></h2>
+    <p class="section-desc" style="margin-bottom:40px;">15 бөлім, 30 семинар, 450+ тест сұрағы — барлығы тегін. Тіркеліп оқуды бастаңыз!</p>
+    <button class="btn-primary" style="font-size:1.1rem;padding:18px 50px;" onclick="openModal('register')">
+      🚀 Тегін тіркелу
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Mobile<span>Edu</span></div>
+      <p class="footer-brand-desc">Қазақстанның алғашқы мобильді разработка курсы. Қазақ тілінде, кәсіби деңгейде.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Бағдарлама</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="loadSection(0,'lecture')">Бөлім 1</a></li>
+        <li><a href="#" onclick="loadSection(4,'lecture')">Бөлім 5</a></li>
+        <li><a href="#" onclick="loadSection(9,'lecture')">Бөлім 10</a></li>
+        <li><a href="#" onclick="loadSection(14,'lecture')">Бөлім 15</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Сілтемелер</div>
+      <ul class="footer-links">
+        <li><a href="#features">Артықшылықтар</a></li>
+        <li><a href="#curriculum">Бағдарлама</a></li>
+        <li><a href="#" onclick="openModal('register')">Тіркелу</a></li>
+        <li><a href="#" onclick="openModal('login')">Кіру</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 <span>MobileEdu</span>. Барлық құқықтар қорғалған.</span>
+    <span class="footer-copy">🇰🇿 Қазақстан</span>
+  </div>
+</footer>
+
+</div><!-- end home-page -->
+
+<!-- ============ APP PAGE ============ -->
+<div id="app-page" style="display:none; padding-top:70px; min-height:100vh;">
+  <div class="app-header">
+    <div class="app-breadcrumb">
+      <span style="cursor:pointer;" onclick="showHome()">🏠 Басты бет</span>
+      <span style="color:rgba(255,255,255,0.3);">›</span>
+      <span id="breadcrumb-section">Бөлім</span>
+      <span style="color:rgba(255,255,255,0.3);">›</span>
+      <span id="breadcrumb-type"></span>
+    </div>
+    <h1 id="app-title"></h1>
+    <div class="app-header-meta" id="app-header-meta"></div>
+  </div>
+  <div class="app-layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="content-area" id="content-area"></div>
+  </div>
+</div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">
+      <div class="logo-icon">📱</div>
+      <div class="modal-title">MobileEdu</div>
+      <div class="modal-subtitle">Мобильді разработканы үйрен</div>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Кіру</button>
+      <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Тіркелу</button>
+    </div>
+    <!-- Login Form -->
+    <div id="form-login">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="login-email" placeholder="siz@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Құпия сөз</label>
+        <input class="form-input" type="password" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="btn-form" onclick="doLogin()">Кіру →</button>
+    </div>
+    <!-- Register Form -->
+    <div id="form-register" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Аты-жөніңіз</label>
+        <input class="form-input" type="text" id="reg-name" placeholder="Жансая Ахмет">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="reg-email" placeholder="siz@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Құпия сөз</label>
+        <input class="form-input" type="password" id="reg-pass" placeholder="••••••••">
+      </div>
+      <button class="btn-form" onclick="doRegister()">Тіркелу →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+// DATA
+// ================================================================
+const SECTIONS = [
+  {
+    num: 1,
+    title: "Мобильді қосымшаларға кіріспе",
+    icon: "📱",
+    desc: "Мобильді разработканың негіздері мен даму тарихы"
+  },
+  {
+    num: 2,
+    title: "Мобильді платформалар: iOS және Android",
+    icon: "🍎",
+    desc: "iOS және Android платформаларының ерекшеліктері"
+  },
+  {
+    num: 3,
+    title: "UI/UX дизайн негіздері",
+    icon: "🎨",
+    desc: "Пайдаланушы интерфейсін жобалау принциптері"
+  },
+  {
+    num: 4,
+    title: "React Native: негізгі компоненттер",
+    icon: "⚛️",
+    desc: "React Native фреймворкінің базалық элементтері"
+  },
+  {
+    num: 5,
+    title: "Flutter және Dart тілі",
+    icon: "🦋",
+    desc: "Google Flutter фреймворкімен жұмыс"
+  },
+  {
+    num: 6,
+    title: "Мобильді навигация және маршруттау",
+    icon: "🗺️",
+    desc: "Экрандар арасындағы навигация жүйесі"
+  },
+  {
+    num: 7,
+    title: "Мемлекет басқару (State Management)",
+    icon: "🔄",
+    desc: "Redux, MobX және Context API"
+  },
+  {
+    num: 8,
+    title: "API интеграциясы және деректер",
+    icon: "🌐",
+    desc: "REST API, GraphQL және деректер алмасу"
+  },
+  {
+    num: 9,
+    title: "Деректер базасы мобильді қосымшада",
+    icon: "🗃️",
+    desc: "SQLite, Realm және Firebase Firestore"
+  },
+  {
+    num: 10,
+    title: "Аутентификация және қауіпсіздік",
+    icon: "🔐",
+    desc: "JWT, OAuth2 және биометриялық аутентификация"
+  },
+  {
+    num: 11,
+    title: "Push хабарламалар мен фондық процестер",
+    icon: "🔔",
+    desc: "FCM, APNs және фондық тапсырмалар"
+  },
+  {
+    num: 12,
+    title: "Мобильді қосымшаны тестілеу",
+    icon: "🧪",
+    desc: "Unit, Integration және E2E тестілеу"
+  },
+  {
+    num: 13,
+    title: "Өнімділікті оңтайландыру",
+    icon: "⚡",
+    desc: "Жылдамдату, жад басқару және Profiling"
+  },
+  {
+    num: 14,
+    title: "App Store және Google Play жариялау",
+    icon: "🚀",
+    desc: "Дүкендерге шығару процесі мен маркетинг"
+  },
+  {
+    num: 15,
+    title: "Заманауи тенденциялар: AI және AR",
+    icon: "🤖",
+    desc: "Жасанды интеллект пен кеңейтілген шындық"
+  }
+];
+
+const LECTURE_CONTENT = [
+  // Lecture 1
+  `<h2>📱 Мобильді қосымшаларға кіріспе</h2>
+<p>Мобильді технологиялар қазіргі заманда адамзат өміріндегі ең маңызды революциялардың бірі болып табылады. 2025 жылғы статистикаға сәйкес, дүние жүзінде 7 миллиардтан астам смартфон пайдаланушысы бар, ал мобильді қосымшалар жазылымы жылына 300 миллиард долларды асып кетті. Бұл сандар мобильді разработка саласының қаншалықты маңызды екенін көрсетеді.</p>
+
+<h3>Мобильді разработканың тарихы</h3>
+<p>Мобильді қосымшалардың тарихы 1990-шы жылдардан басталады. Nokia компаниясының алғашқы телефондарында кішкентай ойындар мен калькуляторлар болды. Нақты революция 2007 жылы Apple компаниясы iPhone-ды таныстырғанда болды. Сол жылы шығарылған iOS App Store 2008 жылы ашылды және алғашқы 10 күнде 10 миллион қосымша жүктеп алынды.</p>
+<p>Android платформасы 2008 жылы Google компаниясымен іске қосылды. HTC Dream (T-Mobile G1) бірінші Android смартфоны болды. Google Play Store (бастапқыда Android Market) 2008 жылы ашылды. Бүгінгі күні Google Play-де 3.5 миллионнан астам қосымша бар, ал App Store-да 2.2 миллионнан артық.</p>
+
+<h3>Мобильді қосымшалардың түрлері</h3>
+<p>Мобильді қосымшалар бірнеше категорияға бөлінеді:</p>
+<ul>
+  <li><strong>Native қосымшалар:</strong> Нақты платформа үшін жазылады. iOS үшін Swift немесе Objective-C, Android үшін Kotlin немесе Java қолданылады. Ең жоғары өнімділік пен платформа мүмкіндіктеріне толық қолжетімділік береді.</li>
+  <li><strong>Cross-platform қосымшалар:</strong> Бір код базасынан iOS және Android үшін жасалады. React Native, Flutter, Xamarin сияқты фреймворктар қолданылады. Уақыт пен шығынды үнемдейді.</li>
+  <li><strong>Web қосымшалар (PWA):</strong> Браузер арқылы жұмыс істейді, бірақ native қосымша сияқты сезіледі. HTML, CSS, JavaScript технологиялары қолданылады.</li>
+  <li><strong>Hybrid қосымшалар:</strong> Web технологиялары мен native контейнерді біріктіреді. Ionic, Cordova фреймворктары осы категорияға жатады.</li>
+</ul>
+
+<h3>Мобильді разработкашының рөлі</h3>
+<p>Қазіргі заманғы мобильді разработкашы тек код жазумен шектелмейді. Ол дизайнерлермен, бэкенд инженерлерімен, тестерлермен және өнім менеджерлерімен тығыз жұмыс істейді. Мобильді разработкашы болу үшін келесі дағдылар қажет:</p>
+<ol>
+  <li>Программалау тілдері (Swift, Kotlin, Dart немесе JavaScript)</li>
+  <li>UI/UX принциптерін түсіну</li>
+  <li>API интеграциясы білімі</li>
+  <li>Деректер базасымен жұмыс</li>
+  <li>Git версия бақылау жүйесі</li>
+  <li>Agile/Scrum методологиясын білу</li>
+</ol>
+
+<div class="info-box">
+  <div class="ib-title">💡 Маңызды факт</div>
+  <p>2025 жылы мобильді разработкашылардың орташа жалақысы Қазақстанда айына 500,000-1,500,000 теңгені құрайды. Кәсіби деңгейге жеткен мамандар халықаралық нарықта да жұмыс табады.</p>
+</div>
+
+<h3>Даму ортасын орнату</h3>
+<p>Мобильді разработкаға кіріспес бұрын, жұмыс ортасын дайындау керек. Android разработкасы үшін Android Studio қажет — бұл Google компаниясының ресми IDE (интеграцияланған даму ортасы). iOS разработкасы үшін Xcode қажет, ол тек macOS-та жұмыс істейді.</p>
+<p>Cross-platform разработка үшін VS Code + React Native CLI немесе Flutter SDK орнатылады. Бұл жол Windows, macOS және Linux операциялық жүйелерінде жұмыс істейді.</p>
+
+<div class="code-block"><pre><span class="cm">// Android разработка ортасын тексеру</span>
+<span class="kw">$ </span>java -version
+<span class="kw">$ </span>android --version
+<span class="kw">$ </span>adb --version
+
+<span class="cm">// React Native орнату</span>
+<span class="kw">$ </span>npm install -g react-native-cli
+<span class="kw">$ </span>npx react-native init MyFirstApp
+<span class="kw">$ </span>cd MyFirstApp
+<span class="kw">$ </span>npx react-native run-android</pre></div>
+
+<h3>Мобильді қосымша жасаудың жалпы процесі</h3>
+<p>Кез келген мобильді қосымша жасау бірнеше кезеңнен өтеді. Бастапқыда идея мен мақсатты анықтау керек. Содан кейін нарықты зерттеп, бәсекелестерді талдайды. Дизайн кезеңінде wireframe мен protoype жасалады. Разработка кезеңінде фронтенд пен бэкенд жасалады. Тестілеу кезеңінде барлық функциялар тексеріледі. Соңғы кезеңде қосымша дүкенге шығарылады.</p>
+
+<div class="yellow-box">
+  <div class="ib-title">⚠️ Ескерту</div>
+  <p>Мобильді разработкада ең жиі кездесетін қателік — тым ерте кодтауды бастау. Алдымен мақсат аудиторияны, қосымшаның мақсатын және негізгі функцияларды анықтаңыз. Жоспарсыз жасалған қосымша уақыт пен ресурстарды босқа жоятады.</p>
+</div>
+
+<h3>Мобильді экономика</h3>
+<p>Мобильді қосымшалар бизнес үшін маңызды кіріс көзіне айналды. Монетизацияның негізгі тәсілдері: тегін қосымша + жарнама (Freemium with ads), ай сайынғы жазылым (Subscription), бір реттік сатып алу (One-time purchase), қосымша мүмкіндіктер сатып алу (In-app purchases). Дүниежүзіндегі ең табысты қосымшалардың қатарына Spotify, Netflix, TikTok, WhatsApp кіреді.</p>
+<p>Қазақстан нарығында мобильді коммерция жылдам өсуде. Kaspi.kz, 2GIS, OLX сияқты қосымшалар күнделікті миллиондаған қазақстандықтар пайдаланады. Бұл — жергілікті мобильді разработкашылар үшін үлкен мүмкіндік.</p>`,
+
+  // Lecture 2
+  `<h2>🍎 Мобильді платформалар: iOS және Android</h2>
+<p>Мобильді разработканың екі негізгі платформасы бар: Apple-дың iOS жүйесі және Google-дың Android жүйесі. Бұл екі платформа дүниежүзіндегі смартфон нарығының 99%-нан астамын иеленеді. Разработкашы ретінде осы екі платформаның ерекшеліктерін, артықшылықтары мен кемшіліктерін терең білу өте маңызды.</p>
+
+<h3>iOS платформасы</h3>
+<p>iOS — Apple компаниясының iPhone, iPad және iPod Touch құрылғылары үшін жасаған операциялық жүйесі. 2007 жылы iPhone OS деген атпен шыққан бұл жүйе 2010 жылы iOS деп аталды. iOS жүйесінің негізгі артықшылықтары: жоғары қауіпсіздік деңгейі, тұрақты жұмыс, жақсы пайдаланушы тәжірибесі, App Store арқылы қатаң сапа бақылауы.</p>
+<p>iOS разработкасы үшін Swift немесе Objective-C программалау тілдері қолданылады. Swift — Apple 2014 жылы таныстырған заманауи, типтері қатаң бақыланатын, функционалды тіл. Objective-C — ескі тіл, бірақ legacy проектілерде әлі кездеседі.</p>
+
+<div class="code-block"><pre><span class="cm">// Swift тілінде алғашқы iOS қосымшасы</span>
+<span class="kw">import</span> UIKit
+
+<span class="kw">class</span> ViewController: UIViewController {
+    <span class="kw">override func</span> viewDidLoad() {
+        <span class="kw">super</span>.viewDidLoad()
+        
+        <span class="kw">let</span> label = UILabel()
+        label.text = <span class="str">"Сәлем, Қазақстан! 🇰🇿"</span>
+        label.font = UIFont.systemFont(ofSize: 24, weight: .bold)
+        label.textAlignment = .center
+        
+        view.addSubview(label)
+        label.frame = view.bounds
+    }
+}</pre></div>
+
+<h3>Android платформасы</h3>
+<p>Android — Google компаниясының Linux ядросына негізделген мобильді операциялық жүйесі. 2008 жылы алғашқы нұсқасы шыққан Android жүйесі бүгінде дүниежүзілік смартфон нарығының 72%-ын иеленеді. Android жүйесінің басты артықшылығы — ашықтық (open source) және икемділік. Samsung, Xiaomi, Huawei, OnePlus сияқты жүздеген өндірушілер Android жүйесін өз құрылғыларында қолданады.</p>
+<p>Android разработкасы үшін Kotlin немесе Java қолданылады. Kotlin — JetBrains компаниясы жасаған заманауи тіл, 2019 жылдан бастап Google оны Android-тің ресми тілі ретінде жариялады. Java — ескі стандарт, бірақ кейбір компаниялар әлі Java қолданады.</p>
+
+<div class="code-block"><pre><span class="cm">// Kotlin тілінде Android Activity</span>
+<span class="kw">class</span> MainActivity : AppCompatActivity() {
+    <span class="kw">override fun</span> onCreate(savedInstanceState: Bundle?) {
+        <span class="kw">super</span>.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        
+        <span class="kw">val</span> textView = TextView(<span class="kw">this</span>)
+        textView.text = <span class="str">"Сәлем, Android! 🤖"</span>
+        textView.textSize = 24f
+    }
+}</pre></div>
+
+<h3>iOS vs Android: Негізгі айырмашылықтар</h3>
+<p>Екі платформаны салыстырғанда бірнеше маңызды айырмашылықтар байқалады. Разработка тілдері тұрғысынан iOS Swift/Objective-C қолданса, Android Kotlin/Java қолданады. Дизайн жүйесі тұрғысынан iOS Human Interface Guidelines сақтаса, Android Material Design принциптерін ұстанады.</p>
+<p>Деплой процесі де ерекшеленеді. iOS қосымшасын App Store-ға жариялау үшін Apple Developer Program мүшелігі ($99/жыл) қажет және Apple-дың қатаң review процесі бар. Android қосымшасын Google Play-ге жариялау үшін бір реттік $25 төлем жасалады және review процесі жылдамырақ.</p>
+
+<div class="info-box">
+  <div class="ib-title">📊 Нарық статистикасы</div>
+  <p>Қазақстанда Android телефондары 78% нарықты, iOS 21% нарықты иеленеді. Дегенмен, iOS пайдаланушылары орташа есеппен қосымшаларға 3 есе көп ақша жұмсайды. Сондықтан, монетизация маңызды болса, iOS-ты бірінші таңдаңыз.</p>
+</div>
+
+<h3>Платформаны таңдау стратегиясы</h3>
+<p>Қай платформадан бастауды анықтау үшін бірнеше факторды ескеру керек. Мақсатты аудиторияңыз қандай платформа қолданады? Бюджет пен уақыт шектеулері қандай? Монетизация стратегиясы не? Команданың техникалық қабілеті қандай? Осы сұрақтарға жауап беру платформа таңдауды жеңілдетеді.</p>
+<p>Егер ресурс шектеулі болса, cross-platform шешімдер (React Native немесе Flutter) қарастырыңыз. Бір код базасынан iOS және Android нұсқаларын бір мезетте шығаруға болады. Бірақ native разработкамен салыстырғанда кейбір шектеулер бар.</p>
+
+<h3>Платформаның lifecycle (тіршілік циклі)</h3>
+<p>Мобильді қосымшаның тіршілік циклін түсіну өте маңызды. iOS-та UIViewController lifecycle кезеңдері бар: viewDidLoad, viewWillAppear, viewDidAppear, viewWillDisappear, viewDidDisappear. Android-те Activity lifecycle кезеңдері бар: onCreate, onStart, onResume, onPause, onStop, onDestroy.</p>
+<p>Осы кезеңдерді дұрыс пайдалану қосымшаның стабильді жұмыс істеуін, жадты дұрыс босатуын және батарея зарядын үнемдеуін қамтамасыз етеді.</p>
+
+<div class="yellow-box">
+  <div class="ib-title">🔑 Маңызды ескерту</div>
+  <p>Native разработкамен салыстырғанда cross-platform шешімдер 30-40% уақытты үнемдейді. Бірақ жоғары өнімділік пен кешенді платформа мүмкіндіктері қажет болса, native разработкасын таңдаңыз.</p>
+</div>`,
+
+  // Lecture 3
+  `<h2>🎨 UI/UX дизайн негіздері</h2>
+<p>UI (User Interface — пайдаланушы интерфейсі) және UX (User Experience — пайдаланушы тәжірибесі) — мобильді қосымша жасаудың маңызды аспектілері. Ең жақсы код жазылған қосымша да нашар дизайнмен сәтсіз болуы мүмкін. Зерттеулерге сәйкес, пайдаланушылар 10 секунд ішінде қосымшаны ұнататынын немесе ұнатпайтынын шешеді.</p>
+
+<h3>UI және UX арасындағы айырмашылық</h3>
+<p>UI — интерфейстің сыртқы көрінісі: түстер, шрифтер, иконалар, батырмалар. UX — пайдаланушының қосымшамен өзара әрекетте болу тәжірибесі: навигация ыңғайлылығы, тапсырмаларды орындау оңайлығы, жалпы қанағаттану деңгейі. Жақсы UI болуы мүмкін, бірақ нашар UX болады — мысалы, әдемі, бірақ ыңғайсыз навигация.</p>
+
+<h3>Apple Human Interface Guidelines</h3>
+<p>Apple компаниясы iOS қосымшаларын жасаушыларға арнаулы жүйелі нұсқаулықтар жасады. HIG (Human Interface Guidelines) iOS дизайнының алтын ережелерін қамтиды:</p>
+<ul>
+  <li><strong>Clarity (анықтық):</strong> Мәтін оқылуы оңай, иконалар мен функционал нақты болуы керек</li>
+  <li><strong>Deference (бас ию):</strong> Интерфейс мазмұнды алға шығарып, оны ажыратуы керек</li>
+  <li><strong>Depth (тереңдік):</strong> Визуалды қабаттар мен анимациялар иерархияны нақтылайды</li>
+</ul>
+
+<div class="code-block"><pre><span class="cm">// SwiftUI-да жақсы дизайн мысалы</span>
+<span class="kw">struct</span> ContentView: View {
+    <span class="kw">var</span> body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: <span class="str">"star.fill"</span>)
+                .font(.system(size: 60))
+                .foregroundColor(.yellow)
+            
+            Text(<span class="str">"Сәлем, Пайдаланушы!"</span>)
+                .font(.largeTitle)
+                .fontWeight(.bold)
+            
+            Button(<span class="str">"Бастау"</span>) {
+                <span class="cm">// Action</span>
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding()
+    }
+}</pre></div>
+
+<h3>Material Design жүйесі</h3>
+<p>Google компаниясы Android қосымшалары үшін Material Design жүйесін жасады. Material Design 3 (Material You) — ең жаңа нұсқа. Оның негізгі принциптері: реалистік жарық пен көлеңке, қисынды анимациялар, адаптивті түс схемалары, ерекше типография. Material Design компоненттерін пайдалану пайдаланушыларға таныс тәжірибе береді.</p>
+
+<h3>Түс теориясы мобильді дизайнда</h3>
+<p>Түстер — интерфейс дизайнының ең қуатты құралдарының бірі. Дұрыс түс палитрасы таңдау үшін бірнеше ережені ескеру керек. Primary color — бренд түсі, бас батырмалар мен маңызды элементтерде қолданылады. Secondary color — қосымша акцент үшін. Background — әдетте ақ немесе ашық сұр. Error color — қателер мен ескертулер үшін.</p>
+<p>Accessibility (қолжетімділік) тұрғысынан түс контрасты маңызды. WCAG 2.1 стандарты бойынша мәтін мен фон арасындағы контраст коэффициенті кемінде 4.5:1 болуы керек.</p>
+
+<div class="info-box">
+  <div class="ib-title">🎨 Дизайн кеңесі</div>
+  <p>Figma, Adobe XD немесе Sketch сияқты дизайн құралдарын үйреніңіз. Прототип жасау разработкадан бұрын пайдаланушы тәжірибесін тексерудің ең тиімді тәсілі.</p>
+</div>
+
+<h3>Typography (типография)</h3>
+<p>Типография — дизайннің жартысы десе болады. iOS жүйесінде San Francisco, Android-те Roboto жүйелік шрифтері пайдаланылады. Шрифт иерархиясын сақтау өте маңызды: H1 (32px) — беттің негізгі тақырыбы, H2 (24px) — бөлім тақырыптары, Body (16px) — негізгі мәтін, Caption (12px) — қосымша ақпарат.</p>
+
+<h3>Responsive Design (адаптивті дизайн)</h3>
+<p>Мобильді дизайн экран өлшемдерінің алуан түрлілігін есепке алуы керек. iPhone SE кішкентай экранынан iPad Pro үлкен экранына дейін дизайн ыңғайлы болуы керек. Flexible Grid жүйесі, процентпен берілген өлшемдер мен auto layout — осы мәселені шешудің негізгі тәсілдері.</p>`,
+
+  // Lecture 4
+  `<h2>⚛️ React Native: негізгі компоненттер</h2>
+<p>React Native — Facebook (Meta) компаниясы 2015 жылы ашық кодпен жариялаған кросс-платформалы мобильді разработка фреймворкі. Ол React.js-тің идеологиясын мобильді платформаларға алып келді. "Learn once, write anywhere" (Бір рет үйрен, кез келген жерде жаз) девизімен танымал бұл фреймворк бүгінде дүниежүзінің кеңінен қолданылатын мобильді разработка инструменттерінің бірі.</p>
+
+<h3>React Native-тің артықшылықтары</h3>
+<p>React Native-тің кросс-платформалы табиғаты оны кіші командалар мен стартаптар үшін тамаша таңдауға айналдырады. Бір код базасынан iOS және Android нұсқасын шығаруға болады, бұл разработка уақытын 40-60% үнемдейді. React Native компоненттері native компоненттерге компиляцияланады, яғни WebView-де іске қосылмайды — бұл маңызды жылдамдық артықшылығы береді.</p>
+
+<h3>Негізгі компоненттер</h3>
+<p>React Native-тің ең маңызды компоненттерін білу міндетті. View — контейнер, HTML-дегі div сияқты. Text — мәтін шығару үшін. Image — суреттер үшін. TextInput — пайдаланушы енгізуі үшін. ScrollView — айналдырылатын мазмұн үшін. FlatList — үлкен деректер тізімдері үшін оңтайландырылған компонент.</p>
+
+<div class="code-block"><pre><span class="kw">import</span> React <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> { View, Text, StyleSheet, FlatList, TouchableOpacity } <span class="kw">from</span> <span class="str">'react-native'</span>;
+
+<span class="kw">const</span> CourseList = () => {
+  <span class="kw">const</span> courses = [
+    { id: <span class="str">'1'</span>, title: <span class="str">'Мобильді разработка'</span>, lessons: 15 },
+    { id: <span class="str">'2'</span>, title: <span class="str">'React Native'</span>, lessons: 20 },
+    { id: <span class="str">'3'</span>, title: <span class="str">'Flutter'</span>, lessons: 18 },
+  ];
+
+  <span class="kw">return</span> (
+    &lt;View style={styles.container}&gt;
+      &lt;Text style={styles.header}&gt;Курстар&lt;/Text&gt;
+      &lt;FlatList
+        data={courses}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          &lt;TouchableOpacity style={styles.card}&gt;
+            &lt;Text style={styles.title}&gt;{item.title}&lt;/Text&gt;
+            &lt;Text style={styles.lessons}&gt;{item.lessons} сабақ&lt;/Text&gt;
+          &lt;/TouchableOpacity&gt;
+        )}
+      /&gt;
+    &lt;/View&gt;
+  );
+};
+
+<span class="kw">const</span> styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: <span class="str">'#F4F7FA'</span> },
+  header: { fontSize: 24, fontWeight: <span class="str">'bold'</span>, padding: 20 },
+  card: { backgroundColor: <span class="str">'#FFF'</span>, margin: 8, padding: 16, borderRadius: 12 },
+  title: { fontSize: 16, fontWeight: <span class="str">'600'</span> },
+  lessons: { color: <span class="str">'#1976D2'</span>, marginTop: 4 }
+});</pre></div>
+
+<h3>Props және State</h3>
+<p>React Native-тің негізгі концепцияларының бірі — Props (қасиеттер) мен State (күй). Props — компоненттерге сырттан берілетін деректер, өзгермейді. State — компоненттің ішкі деректері, өзгеруі мүмкін. useState hook — функционалды компоненттерде state пайдалану үшін.</p>
+<p>Hooks — React 16.8-де енгізілген функционалды тәсіл. useState, useEffect, useContext, useRef — ең жиі қолданылатын hookтар. useEffect — компонент монтировалғанда, жаңарғанда немесе өшіп кеткенде орындалады.</p>
+
+<h3>StyleSheet API</h3>
+<p>React Native-де CSS жоқ. Стильдер JavaScript объектілері ретінде беріледі. StyleSheet.create() арқылы стильдер оңтайландырылады. Flexbox бағыттауы — React Native-де бағыттаудың негізгі тәсілі. iOS және Android-те Flexbox бірдей жұмыс істейді.</p>
+
+<div class="yellow-box">
+  <div class="ib-title">⚡ Өнімділік кеңесі</div>
+  <p>FlatList-ті пайдаланғанда keyExtractor prop-ын міндетті түрде беріңіз. Бұл React Native-ге қайсы элементтерді қайта render қылу керектігін тиімді анықтауға мүмкіндік береді.</p>
+</div>
+
+<h3>Navigation React Native-де</h3>
+<p>React Navigation — React Native-дің ең танымал навигация кітапханасы. Stack Navigator, Tab Navigator, Drawer Navigator — үш негізгі навигация түрі. Stack Navigator — экрандар стекін басқарады (алға-артқа). Tab Navigator — төменгі немесе жоғарғы tab-bar жасайды. Drawer Navigator — солдан ашылатын меню жасайды.</p>`,
+
+  // Lecture 5
+  `<h2>🦋 Flutter және Dart тілі</h2>
+<p>Flutter — Google компаниясы 2018 жылы шығарған кросс-платформалы UI фреймворкі. Flutter тек мобильді платформалармен шектелмейді — ол iOS, Android, Web, Desktop (Windows, macOS, Linux) және Embedded жүйелер үшін де қосымша жасауға мүмкіндік береді. "Write once, run everywhere" (Бір рет жаз, барлық жерде іске қос) принципімен жұмыс істейді.</p>
+
+<h3>Dart программалау тілі</h3>
+<p>Flutter Dart программалау тілін қолданады. Dart — Google компаниясы 2011 жылы жасаған объектілі-бағытталған тіл. Синтаксис тұрғысынан Java мен JavaScript-ке ұқсас, Java-дан C#-ге ауысқан разработкашылар Dart-ты тез меңгереді. Dart — strongly typed тіл, яғни типтер компиляция кезінде тексеріледі.</p>
+
+<div class="code-block"><pre><span class="cm">// Dart-тың негізгі синтаксисі</span>
+<span class="kw">void</span> main() {
+  <span class="cm">// Айнымалылар</span>
+  String name = <span class="str">'Қазақстан'</span>;
+  <span class="kw">int</span> year = 2025;
+  <span class="kw">double</span> version = 3.16;
+  <span class="kw">bool</span> isAwesome = <span class="kw">true</span>;
+  
+  <span class="cm">// var — тип автоматты анықталады</span>
+  <span class="kw">var</span> greeting = <span class="str">'Сәлем!'</span>;
+  
+  <span class="cm">// final және const</span>
+  <span class="kw">final</span> pi = 3.14159; <span class="cm">// runtime константа</span>
+  <span class="kw">const</span> maxItems = 100; <span class="cm">// compile-time константа</span>
+  
+  print(<span class="str">'$greeting $name, $year жыл'</span>);
+}
+
+<span class="cm">// Flutter Widget мысалы</span>
+<span class="kw">class</span> MyApp <span class="kw">extends</span> StatelessWidget {
+  <span class="kw">const</span> MyApp({<span class="kw">super</span>.key});
+  
+  <span class="kw">@override</span>
+  Widget build(BuildContext context) {
+    <span class="kw">return</span> MaterialApp(
+      title: <span class="str">'MobileEdu'</span>,
+      home: Scaffold(
+        appBar: AppBar(title: Text(<span class="str">'Сәлем, Flutter!'</span>)),
+        body: Center(
+          child: Text(
+            <span class="str">'Мобильді разработканы үйрен!'</span>,
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+        ),
+      ),
+    );
+  }
+}</pre></div>
+
+<h3>Widget жүйесі</h3>
+<p>Flutter-де барлық нәрсе — Widget. Мәтін, батырма, контейнер, анимация, тіпті тұтас беттің өзі — бәрі widget. Flutter-дің widget ағашы (widget tree) иерархиялық структурада ұйымдастырылады. Бас widget-тен бастап, балалар widget-тер тізбегі жасалады.</p>
+<p>Flutter-де екі негізгі widget типі бар. StatelessWidget — өзгермейтін, тек props қабылдайды. StatefulWidget — ішкі state бар, onChange болуы мүмкін. setState() функциясы — state өзгергенде UI-ды қайта render қылады.</p>
+
+<h3>Flutter vs React Native салыстыруы</h3>
+<p>Flutter мен React Native-ті салыстырғанда маңызды айырмашылықтар байқалады. Өнімділік тұрғысынан Flutter React Native-ке қарағанда жылдамырақ деп саналады, себебі Dart тілі native кодқа тікелей компиляцияланады. UI тұрғысынан Flutter өзінің render engine-ін (Skia/Impeller) қолданады, яғни барлық UI пикселдер деңгейінде сызылады — бұл кез келген дизайнды жүзеге асыруға мүмкіндік береді.</p>
+
+<div class="info-box">
+  <div class="ib-title">📊 Технология трендтері</div>
+  <p>Stack Overflow сауалнамасына сәйкес, Flutter 2023 жылы cross-platform фреймворктар арасында бірінші орынға шықты. Google, BMW, eBay, Alibaba сияқты ірі компаниялар Flutter пайдаланады.</p>
+</div>
+
+<h3>Pub.dev — Flutter пакеттер репозиторийі</h3>
+<p>pub.dev — Dart және Flutter пакеттерінің ресми репозиторийі. pubspec.yaml файлы арқылы зависимостылар басқарылады. flutter pub get командасымен пакеттер орнатылады. Ең танымал пакеттер: http (желі сұраулары), provider (state management), sqflite (SQLite), firebase_core (Firebase интеграциясы).</p>`,
+
+  // Lecture 6
+  `<h2>🗺️ Мобильді навигация және маршруттау</h2>
+<p>Навигация — мобильді қосымшаның жұлдызы. Пайдаланушылар қосымшаны қолданғанда экрандар арасында жылжиды. Бұл жылжудың қаншалықты ыңғайлы, интуитивті және жылдам болуы пайдаланушы тәжірибесіне тікелей әсер етеді. Нашар навигация — пайдаланушылардың қосымшаны тастап кетуінің басты себептерінің бірі.</p>
+
+<h3>Навигация паттерндері</h3>
+<p>Мобильді қосымшаларда бірнеше негізгі навигация паттерні қолданылады. Stack Navigation — экрандар стек сияқты бір-бірінің үстіне қосылады. "Артқа" батырмасы алдыңғы экранға оралады. iOS-та swipe right gesture қолдайды. Tab Navigation — экранның төменгі немесе жоғарғы бөлігінде tab-bar орналасады. Tabs арасында жылдам ауысуға мүмкіндік береді. Instagram, Twitter сияқты қосымшаларда кеңінен қолданылады.</p>
+<p>Drawer Navigation — бүйірден ашылатын навигация тартпасы. Саны көп меню элементтері үшін тиімді. Gmail, Google Maps тәрізді қосымшаларда кездеседі. Modal Navigation — беттің үстінде қалқып шықтын экран. Уақытша ақпарат, растау диалогтары үшін.</p>
+
+<div class="code-block"><pre><span class="cm">// React Navigation v6 конфигурациясы</span>
+<span class="kw">import</span> { NavigationContainer } <span class="kw">from</span> <span class="str">'@react-navigation/native'</span>;
+<span class="kw">import</span> { createStackNavigator } <span class="kw">from</span> <span class="str">'@react-navigation/stack'</span>;
+<span class="kw">import</span> { createBottomTabNavigator } <span class="kw">from</span> <span class="str">'@react-navigation/bottom-tabs'</span>;
+
+<span class="kw">const</span> Stack = createStackNavigator();
+<span class="kw">const</span> Tab = createBottomTabNavigator();
+
+<span class="kw">const</span> HomeStack = () => (
+  &lt;Stack.Navigator&gt;
+    &lt;Stack.Screen name=<span class="str">"Home"</span> component={HomeScreen} /&gt;
+    &lt;Stack.Screen name=<span class="str">"Details"</span> component={DetailsScreen} /&gt;
+  &lt;/Stack.Navigator&gt;
+);
+
+<span class="kw">const</span> App = () => (
+  &lt;NavigationContainer&gt;
+    &lt;Tab.Navigator&gt;
+      &lt;Tab.Screen name=<span class="str">"Басты"</span> component={HomeStack} /&gt;
+      &lt;Tab.Screen name=<span class="str">"Профиль"</span> component={ProfileScreen} /&gt;
+      &lt;Tab.Screen name=<span class="str">"Параметрлер"</span> component={SettingsScreen} /&gt;
+    &lt;/Tab.Navigator&gt;
+  &lt;/NavigationContainer&gt;
+);</pre></div>
+
+<h3>Deep Linking</h3>
+<p>Deep linking — сыртқы сілтемелер арқылы қосымшаның белгілі бір экранын ашу. Мысалы, email-дағы сілтемені басқанда тікелей қосымшаның тиісті бетіне өту. iOS-та Universal Links, Android-те App Links механизмдері қолданылады. Мобильді маркетинг пен push хабарламалар үшін deep linking маңызды.</p>
+
+<h3>Navigation State Management</h3>
+<p>Навигация state-ін дұрыс басқару — масштабталатын қосымша жасаудың кілті. React Navigation Redux-пен интеграциясы мүмкін. Навигация тарихын сақтау, экран параметрлерін беру, lifecycle hooktарды дұрыс пайдалану маңызды.</p>
+
+<div class="info-box">
+  <div class="ib-title">💡 UX кеңесі</div>
+  <p>Навигация иерархиясы 3 деңгейден аспауы керек. Пайдаланушы кез келген бетке 3 tap-тан тез жетуі тиіс. "Табылмадым" деген жағдай UX-тың ең нашар тәжірибесі болып табылады.</p>
+</div>`,
+
+  // Lecture 7
+  `<h2>🔄 Мемлекет басқару (State Management)</h2>
+<p>State Management — заманауи мобильді қосымша разработкасының ең маңызды аспектілерінің бірі. Қосымша өскен сайын, деректерді басқару күрделенеді. Бір компоненттегі өзгерісті бірнеше басқа компоненттерге жеткізу керек болуы мүмкін. State Management осы мәселені шешудің жүйелі тәсілі.</p>
+
+<h3>Неліктен State Management керек?</h3>
+<p>Кіші қосымшаларда жергілікті state жеткілікті. Бірақ қосымша өскен сайын props drilling (props-ты терең тізбек бойынша беру) мәселесі туындайды. Бір деректі бірнеше компонент пайдаланса, бұл деректі ортақ жерде сақтау қажет болады. Осы мәселені шешу үшін State Management шешімдері жасалған.</p>
+
+<h3>Redux</h3>
+<p>Redux — JavaScript экожүйесінің ең танымал state management кітапханасы. "Предсказуемый контейнер деректер үшін" деп сипатталады. Redux үш принципке негізделген: Single Source of Truth (деректердің бір қайнары), State is Read-Only (state тек action арқылы өзгереді), Changes are made with Pure Functions (өзгерістер таза функциялармен жасалады — reducers).</p>
+
+<div class="code-block"><pre><span class="cm">// Redux Toolkit мысалы</span>
+<span class="kw">import</span> { createSlice, configureStore } <span class="kw">from</span> <span class="str">'@reduxjs/toolkit'</span>;
+
+<span class="cm">// Slice жасау</span>
+<span class="kw">const</span> counterSlice = createSlice({
+  name: <span class="str">'counter'</span>,
+  initialState: { value: 0, userName: <span class="str">''</span> },
+  reducers: {
+    increment: (state) => { state.value += 1; },
+    decrement: (state) => { state.value -= 1; },
+    setUser: (state, action) => { state.userName = action.payload; }
+  }
+});
+
+<span class="kw">export const</span> { increment, decrement, setUser } = counterSlice.actions;
+
+<span class="cm">// Store жасау</span>
+<span class="kw">const</span> store = configureStore({
+  reducer: { counter: counterSlice.reducer }
+});
+
+<span class="cm">// Компонентте пайдалану</span>
+<span class="kw">const</span> MyComponent = () => {
+  <span class="kw">const</span> count = useSelector(state => state.counter.value);
+  <span class="kw">const</span> dispatch = useDispatch();
+  
+  <span class="kw">return</span> (
+    &lt;View&gt;
+      &lt;Text&gt;{count}&lt;/Text&gt;
+      &lt;Button onPress={() => dispatch(increment())} title="+" /&gt;
+    &lt;/View&gt;
+  );
+};</pre></div>
+
+<h3>MobX</h3>
+<p>MobX — реактивті state management кітапханасы. Redux-қа қарағанда аз boilerplate код қажет. Observable, Action, Computed — MobX-тың үш негізгі концепциясы. MobX автоматты түрде state өзгерістерін бақылап, тиісті компоненттерді қайта render қылады. Жеке дамытушылар мен кіші командалар үшін тиімді.</p>
+
+<h3>Context API</h3>
+<p>React Native-де Context API — Redux-тан жеңілірек балама. createContext(), Provider, useContext hooks арқылы жұмыс істейді. Аз масштабты жобалар мен глобал конфигурация (тема, тіл) үшін тиімді. Бірақ жиі жаңарылатын деректер үшін өнімділік мәселесі туындауы мүмкін.</p>
+
+<div class="yellow-box">
+  <div class="ib-title">🔑 Таңдау принципі</div>
+  <p>Кіші жобалар үшін — Context API, орта жобалар үшін — MobX немесе Zustand, үлкен корпоративті жобалар үшін — Redux Toolkit. Технологияны жоба мөлшеріне сай таңдаңыз.</p>
+</div>`,
+
+  // Lecture 8
+  `<h2>🌐 API интеграциясы және деректер</h2>
+<p>Заманауи мобильді қосымшалардың абсолютті көпшілігі серверден деректер алады немесе серверге деректер жібереді. Бұл байланысты орнату үшін API (Application Programming Interface) қолданылады. API — қосымшалардың бір-бірімен байланысуы үшін стандартты интерфейс.</p>
+
+<h3>REST API</h3>
+<p>REST (Representational State Transfer) — веб API жасаудың ең танымал архитектуралық стилі. HTTP методтарын пайдаланады. GET — деректер алу, POST — жаңа дерек жасау, PUT/PATCH — деректер жаңарту, DELETE — деректер жою. URL endpoint-тар ресурстарды анықтайды. Мысалы: GET /api/users — барлық пайдаланушылар, GET /api/users/123 — ID=123 пайдаланушы.</p>
+
+<div class="code-block"><pre><span class="cm">// React Native-де fetch API</span>
+<span class="kw">const</span> fetchCourses = <span class="kw">async</span> () => {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> response = <span class="kw">await</span> fetch(<span class="str">'https://api.mobileedu.kz/courses'</span>, {
+      method: <span class="str">'GET'</span>,
+      headers: {
+        <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>,
+        <span class="str">'Authorization'</span>: <span class="str">`Bearer ${token}`</span>
+      }
+    });
+    
+    <span class="kw">if</span> (!response.ok) {
+      <span class="kw">throw new</span> Error(<span class="str">`HTTP error! status: ${response.status}`</span>);
+    }
+    
+    <span class="kw">const</span> data = <span class="kw">await</span> response.json();
+    setCourses(data.courses);
+  } <span class="kw">catch</span> (error) {
+    console.error(<span class="str">'API қатесі:'</span>, error);
+    showErrorToast(error.message);
+  }
+};
+
+<span class="cm">// Axios кітапханасымен</span>
+<span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+
+<span class="kw">const</span> api = axios.create({
+  baseURL: <span class="str">'https://api.mobileedu.kz'</span>,
+  timeout: 10000,
+  headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> }
+});
+
+<span class="kw">const</span> registerUser = <span class="kw">async</span> (userData) => {
+  <span class="kw">const</span> { data } = <span class="kw">await</span> api.post(<span class="str">'/auth/register'</span>, userData);
+  <span class="kw">return</span> data;
+};</pre></div>
+
+<h3>GraphQL</h3>
+<p>GraphQL — Facebook жасаған деректер сұраулары тілі. REST API-дан ерекшелігі — клиент қажетті деректер структурасын өзі анықтайды. Бұл "over-fetching" (артық деректер алу) және "under-fetching" (жетпейтін деректер алу) мәселелерін шешеді. Apollo Client — React/React Native үшін GraphQL кітапханасы.</p>
+
+<h3>Желі қателерін басқару</h3>
+<p>Мобильді желілер тұрақсыз болуы мүмкін. Retry logic (қайта сұрау), timeout (уақыт шегі), offline mode (желісіз режим) — маңызды механизмдер. React Query немесе SWR кітапханалары кэштеу мен синхронизацияны автоматтандырады.</p>
+
+<div class="info-box">
+  <div class="ib-title">⚡ Кэштеу стратегиясы</div>
+  <p>AsyncStorage немесе MMKV арқылы API жауаптарын жергілікті кэштеңіз. Бұл желі тыйымы болмаған жағдайда да қосымшаның жұмыс істеуін қамтамасыз етеді.</p>
+</div>`,
+
+  // Lecture 9
+  `<h2>🗃️ Деректер базасы мобильді қосымшада</h2>
+<p>Мобильді қосымшалар жиі жергілікті деректерді сақтауды қажет етеді. Пайдаланушы профилі, оффлайн деректер, кэш, параметрлер — бәрі жергілікті сақтауды қажет етеді. Мобильді платформаларда деректерді сақтаудың бірнеше тәсілі бар.</p>
+
+<h3>AsyncStorage</h3>
+<p>AsyncStorage — React Native-дің кілт-мән жұбын сақтайтын қарапайым, асинхронды кітапхана. Шағын параметрлер, токендер, жеңіл деректер үшін тиімді. JSON.stringify() арқылы объектілерді сериализациялап сақтауға болады.</p>
+
+<div class="code-block"><pre><span class="kw">import</span> AsyncStorage <span class="kw">from</span> <span class="str">'@react-native-async-storage/async-storage'</span>;
+
+<span class="cm">// Деректерді сақтау</span>
+<span class="kw">const</span> saveUser = <span class="kw">async</span> (userData) => {
+  <span class="kw">await</span> AsyncStorage.setItem(<span class="str">'user'</span>, JSON.stringify(userData));
+};
+
+<span class="cm">// Деректерді алу</span>
+<span class="kw">const</span> getUser = <span class="kw">async</span> () => {
+  <span class="kw">const</span> json = <span class="kw">await</span> AsyncStorage.getItem(<span class="str">'user'</span>);
+  <span class="kw">return</span> json ? JSON.parse(json) : <span class="kw">null</span>;
+};
+
+<span class="cm">// Деректерді жою</span>
+<span class="kw">const</span> removeUser = <span class="kw">async</span> () => {
+  <span class="kw">await</span> AsyncStorage.removeItem(<span class="str">'user'</span>);
+};</pre></div>
+
+<h3>SQLite</h3>
+<p>SQLite — мобильді платформалардағы ең танымал реляциялық деректер базасы. React Native үшін react-native-sqlite-storage немесе expo-sqlite кітапханалары бар. SQL сұраулары арқылы деректерді басқаруға мүмкіндік береді. Күрделі деректер структурасы, байланыстар, сұрыптау, фильтрлеу үшін тиімді.</p>
+
+<h3>Firebase Firestore</h3>
+<p>Firebase Firestore — Google-дың NoSQL бұлттық деректер базасы. Нақты уақыттағы деректер синхронизациясы — Firestore-дың басты артықшылығы. Мобильді пен серверде деректер автоматты түрде синхронизацияланады. Оффлайн режимді де қолдайды.</p>
+
+<div class="yellow-box">
+  <div class="ib-title">🗃️ Деректер базасын таңдау нұсқаулығы</div>
+  <p>Жеңіл деректер → AsyncStorage. Структураланған деректер → SQLite. Нақты уақыт → Firebase Firestore. Күрделі мобильді деректер → Realm немесе WatermelonDB.</p>
+</div>`,
+
+  // Lecture 10
+  `<h2>🔐 Аутентификация және қауіпсіздік</h2>
+<p>Мобильді қосымша қауіпсіздігі — пайдаланушылардың жеке деректерін қорғаудың кілті. Аутентификация (authentication) — пайдаланушының кім екенін анықтау процесі. Авторизация (authorization) — анықталған пайдаланушының нені істей алатынын анықтау.</p>
+
+<h3>JWT (JSON Web Token)</h3>
+<p>JWT — мобильді аутентификацияның ең кең тараған стандарты. Token үш бөліктен тұрады: Header (алгоритм туралы ақпарат), Payload (пайдаланушы деректері), Signature (қол). Access Token (15 минут) мен Refresh Token (30 күн) жұбы қолданылады. Access Token аяқталғанда, Refresh Token арқылы жаңасы алынады.</p>
+
+<div class="code-block"><pre><span class="cm">// JWT аутентификация мысалы</span>
+<span class="kw">const</span> login = <span class="kw">async</span> (email, password) => {
+  <span class="kw">const</span> { data } = <span class="kw">await</span> api.post(<span class="str">'/auth/login'</span>, { email, password });
+  
+  <span class="cm">// Токендерді сақтау (Keychain/Keystore қолдану керек)</span>
+  <span class="kw">await</span> SecureStore.setItemAsync(<span class="str">'accessToken'</span>, data.accessToken);
+  <span class="kw">await</span> SecureStore.setItemAsync(<span class="str">'refreshToken'</span>, data.refreshToken);
+  
+  <span class="cm">// API interceptor — токенді автоматты қосу</span>
+  api.defaults.headers.Authorization = <span class="str">`Bearer ${data.accessToken}`</span>;
+};
+
+<span class="cm">// Биометриялық аутентификация</span>
+<span class="kw">import</span> * <span class="kw">as</span> LocalAuthentication <span class="kw">from</span> <span class="str">'expo-local-authentication'</span>;
+
+<span class="kw">const</span> biometricLogin = <span class="kw">async</span> () => {
+  <span class="kw">const</span> result = <span class="kw">await</span> LocalAuthentication.authenticateAsync({
+    promptMessage: <span class="str">'Кіру үшін саусақ ізіңізді немесе бетіңізді пайдаланыңыз'</span>
+  });
+  
+  <span class="kw">if</span> (result.success) {
+    <span class="cm">// Сақталған токенмен кіру</span>
+    navigateToDashboard();
+  }
+};</pre></div>
+
+<h3>OAuth 2.0 әлеуметтік желілермен кіру</h3>
+<p>OAuth 2.0 — үшінші тараптармен аутентификация протоколы. Google, Apple, Facebook арқылы кіру мүмкіндігі. Пайдаланушы жаңа пароль есте сақтауды қажет етпейді. @react-native-google-signin/google-signin — React Native үшін Google Sign-In кітапханасы.</p>
+
+<div class="info-box">
+  <div class="ib-title">🔐 Қауіпсіздік ескертулері</div>
+  <p>Токендерді AsyncStorage-та сақтамаңыз! iOS Keychain немесе Android Keystore пайдаланыңыз. expo-secure-store немесе react-native-keychain кітапханалары осы мақсат үшін арналған.</p>
+</div>`,
+
+  // Lecture 11
+  `<h2>🔔 Push хабарламалар мен фондық процестер</h2>
+<p>Push хабарламалар — пайдаланушыларды қосымшаға қайтаруды қамтамасыз ететін маңызды функция. Зерттеулерге сәйкес, push хабарламаларды дұрыс пайдаланатын қосымшалар пайдаланушыларды 3-4 есе жиірек қосымшаға оралтады.</p>
+
+<h3>FCM (Firebase Cloud Messaging)</h3>
+<p>FCM — Google-дың push хабарламалар жіберу сервисі. iOS (APNs арқылы) және Android платформаларын қолдайды. Тегін және сенімді. Notification хабарламалар (автоматты) мен Data хабарламалар (қосымшаның өзі өңдейді) — екі негізгі тип.</p>
+
+<div class="code-block"><pre><span class="kw">import</span> messaging <span class="kw">from</span> <span class="str">'@react-native-firebase/messaging'</span>;
+
+<span class="cm">// Push токенін алу</span>
+<span class="kw">const</span> getFCMToken = <span class="kw">async</span> () => {
+  <span class="kw">const</span> authStatus = <span class="kw">await</span> messaging().requestPermission();
+  
+  <span class="kw">if</span> (authStatus === messaging.AuthorizationStatus.AUTHORIZED) {
+    <span class="kw">const</span> token = <span class="kw">await</span> messaging().getToken();
+    console.log(<span class="str">'FCM Token:'</span>, token);
+    <span class="cm">// Токенді серверге жіберу</span>
+    <span class="kw">await</span> api.post(<span class="str">'/users/fcm-token'</span>, { token });
+  }
+};
+
+<span class="cm">// Алдыңғы жоспарда хабарламаны өңдеу</span>
+messaging().onMessage(<span class="kw">async</span> remoteMessage => {
+  console.log(<span class="str">'Хабарлама алынды:'</span>, remoteMessage);
+  showLocalNotification(remoteMessage.notification);
+});</pre></div>
+
+<h3>Фондық тапсырмалар</h3>
+<p>Мобильді OS фондық процестерді шектейді — батарея үнемдеу үшін. iOS Background App Refresh, Android WorkManager — фондық тапсырмаларды жоспарлаудың стандарт тәсілдері. react-native-background-fetch кітапханасы кросс-платформалы фондық жұмысты ұйымдастырады.</p>
+
+<div class="yellow-box">
+  <div class="ib-title">⚠️ Push хабарлама этикасы</div>
+  <p>Пайдаланушыға күніне 3-тен артық push хабарлама жіберу оларды алып тастауға итермелейді. Хабарламалар маңызды, нақты және уақытылы болуы керек. Персонализация — push CTR-ді 2-3 есе арттырады.</p>
+</div>`,
+
+  // Lecture 12
+  `<h2>🧪 Мобильді қосымшаны тестілеу</h2>
+<p>Тестілеу — кәсіби разработканың ажырамас бөлігі. "Тестілеу жазбаған — bug жасаған" деген разработкашылар арасындағы жартылай шақ сөз. Мобильді қосымшаны тестілеу бірнеше деңгейде жүргізіледі: unit тесттер, integration тесттер, E2E (end-to-end) тесттер.</p>
+
+<h3>Jest — Unit Testing</h3>
+<p>Jest — JavaScript экожүйесінің стандарт тестілеу фреймворкі. React Native жобалары Jest-пен бірге келеді. describe() — тест сюиталарын топтастыру. test() немесе it() — жеке тест жазу. expect() мен matcher-лер — нәтижені тексеру.</p>
+
+<div class="code-block"><pre><span class="cm">// Jest unit test мысалы</span>
+<span class="kw">import</span> { formatPhoneNumber, calculateDiscount } <span class="kw">from</span> <span class="str">'../utils'</span>;
+
+describe(<span class="str">'Утилита функциялары'</span>, () => {
+  test(<span class="str">'телефон нөмірін форматтайды'</span>, () => {
+    expect(formatPhoneNumber(<span class="str">'77771234567'</span>)).toBe(<span class="str">'+7 (777) 123-45-67'</span>);
+  });
+  
+  test(<span class="str">'жеңілдік дұрыс есептеледі'</span>, () => {
+    expect(calculateDiscount(1000, 20)).toBe(800);
+    expect(calculateDiscount(500, 50)).toBe(250);
+  });
+  
+  test(<span class="str">'нөлдік жеңілдік жұмыс істейді'</span>, () => {
+    expect(calculateDiscount(1000, 0)).toBe(1000);
+  });
+});
+
+<span class="cm">// React компонент тесті</span>
+<span class="kw">import</span> { render, fireEvent } <span class="kw">from</span> <span class="str">'@testing-library/react-native'</span>;
+<span class="kw">import</span> LoginScreen <span class="kw">from</span> <span class="str">'../screens/LoginScreen'</span>;
+
+test(<span class="str">'кіру батырмасы жұмыс істейді'</span>, () => {
+  <span class="kw">const</span> { getByTestId } = render(&lt;LoginScreen /&gt;);
+  <span class="kw">const</span> button = getByTestId(<span class="str">'login-button'</span>);
+  fireEvent.press(button);
+  <span class="cm">// Навигация тексеру</span>
+});</pre></div>
+
+<h3>Detox — E2E Testing</h3>
+<p>Detox — React Native үшін E2E тестілеу фреймворкі. Шынайы эмулятор немесе физикалық құрылғыда іске қосылады. Пайдаланушының нақты іс-әрекетін имитациялайды: батырма басу, мәтін жазу, айналдыру. Регрессиялық тестілеу үшін CI/CD пайпланынде іске қосылады.</p>
+
+<h3>Snapshot Testing</h3>
+<p>Snapshot тестілеу — UI өзгерістерін бақылаудың тиімді тәсілі. Компоненттің рендер нәтижесі файлға сақталады (snapshot). Келесі тест іске қосылғанда жаңа нәтіже snapshot-пен салыстырылады. UI кенеттен өзгерсе, тест сәтсіздікке ұшырайды.</p>
+
+<div class="info-box">
+  <div class="ib-title">🎯 Тестілеу пирамидасы</div>
+  <p>Unit тесттер — 70% (жылдам, арзан). Integration тесттер — 20% (орташа). E2E тесттер — 10% (баяу, қымбат). Осы пропорцияны сақтау тестілеу эффективтілігін арттырады.</p>
+</div>`,
+
+  // Lecture 13
+  `<h2>⚡ Өнімділікті оңтайландыру</h2>
+<p>Мобильді қосымша өнімділігі — пайдаланушы тәжірибесінің ең маңызды компоненттерінің бірі. Зерттеулер көрсеткендей, 53% пайдаланушы 3 секундтан баяу жүктелетін қосымшаны тастайды. Жылдам қосымша = қанағатты пайдаланушылар = жоғары рейтинг = көп жүктелім.</p>
+
+<h3>React Native өнімділік мәселелері</h3>
+<p>React Native-дің JavaScript Thread пен Native Thread арасындағы Bridge — өнімділіктің негізгі кедергісі. Сол себепті React Native New Architecture (JSI — JavaScript Interface) 2022 жылы енгізілді. JSI Bridge-ті толығымен алып тастайды, JavaScript пен Native код тікелей байланысады.</p>
+
+<div class="code-block"><pre><span class="cm">// React.memo — артық рендерлерді болдырмау</span>
+<span class="kw">const</span> CourseCard = React.memo(({ course, onPress }) => {
+  <span class="kw">return</span> (
+    &lt;TouchableOpacity onPress={() => onPress(course.id)}&gt;
+      &lt;Text&gt;{course.title}&lt;/Text&gt;
+    &lt;/TouchableOpacity&gt;
+  );
+}, (prevProps, nextProps) => {
+  <span class="cm">// true — рендер керек емес</span>
+  <span class="kw">return</span> prevProps.course.id === nextProps.course.id;
+});
+
+<span class="cm">// useMemo — күрделі есептеулерді кэштеу</span>
+<span class="kw">const</span> filteredCourses = useMemo(() => {
+  <span class="kw">return</span> courses.filter(c => c.category === selectedCategory);
+}, [courses, selectedCategory]);
+
+<span class="cm">// useCallback — функцияларды кэштеу</span>
+<span class="kw">const</span> handlePress = useCallback((id) => {
+  navigation.navigate(<span class="str">'CourseDetail'</span>, { id });
+}, [navigation]);
+
+<span class="cm">// FlatList оңтайландыруы</span>
+&lt;FlatList
+  data={courses}
+  keyExtractor={(item) => item.id.toString()}
+  getItemLayout={(data, index) => ({
+    length: 80, offset: 80 * index, index
+  })}
+  initialNumToRender={10}
+  maxToRenderPerBatch={10}
+  windowSize={10}
+/&gt;</pre></div>
+
+<h3>Суреттерді оңтайландыру</h3>
+<p>Суреттер мобильді қосымшаның ең үлкен жад тұтынушысы. react-native-fast-image кітапханасы суреттерді тиімді кэштейді. WebP форматы JPEG-тен 25-35% кішірек. Прогрессивті жүктеу (lazy loading) пайдаланушы тәжірибесін жақсартады.</p>
+
+<div class="yellow-box">
+  <div class="ib-title">⚡ Flipper Profiler</div>
+  <p>Flipper — React Native-дің ресми debug инструменті. Performance Monitor, JS Profiler, Network Inspector — қосымшаның баяу жерлерін табуға мүмкіндік береді. Оңтайландыру алдында профильдеу жасаңыз!</p>
+</div>`,
+
+  // Lecture 14
+  `<h2>🚀 App Store және Google Play жариялау</h2>
+<p>Ай сайын жазған кодты пайдаланушыларға жеткізу — разработкашының ең қанағаттанарлық сәті. Бірақ қосымшаны дүкенге жариялау процесі бірнеше маңызды кезеңді қамтиды. Дұрыс дайындалмаған болсаңыз, қосымшаңыз Apple немесе Google тарапынан reject (бас тарту) алуы мүмкін.</p>
+
+<h3>App Store жариялау</h3>
+<p>App Store-ға жариялау үшін алдымен Apple Developer Program-ға ($99/жыл) тіркелу керек. Xcode арқылы Archive жасалады. App Store Connect платформасы арқылы build жүктеледі. Метадеректер: атауы, сипаттама, скриншоттар, иконалар — міндетті. Apple Review 1-3 жұмыс күніне созылуы мүмкін.</p>
+
+<div class="code-block"><pre><span class="cm"># iOS релиз үшін</span>
+<span class="cm"># 1. Xcode-да Scheme-ді Release-ке ауыстыру</span>
+<span class="cm"># 2. Archive жасау</span>
+Product → Archive
+
+<span class="cm"># 3. App Store Connect-ке жүктеу</span>
+Organizer → Distribute App → App Store Connect
+
+<span class="cm"># Android релиз үшін</span>
+<span class="kw">cd</span> android
+<span class="kw">./gradlew</span> bundleRelease
+
+<span class="cm"># .aab файлын Play Console-ге жүктеу</span>
+<span class="cm"># Build → Output → release → app-release.aab</span>
+
+<span class="cm"># React Native версияны арттыру</span>
+<span class="cm"># android/app/build.gradle</span>
+versionCode 2
+versionName <span class="str">"1.1.0"</span></pre></div>
+
+<h3>App Store Optimization (ASO)</h3>
+<p>ASO — дүкен ішіндегі SEO. Дұрыс атау, сипаттама, кілт сөздер жоғары позицияға шығуға мүмкіндік береді. Иконка мен скриншоттар — бірінші impressionды анықтайды. Рейтинг пен пікірлер — органикалық жүктелімге тікелей әсер етеді. A/B тестілеу (Google Play) — қандай иконка жақсы жұмыс істейтінін тексереді.</p>
+
+<h3>CI/CD Pipeline</h3>
+<p>Continuous Integration/Continuous Delivery — кәсіби разработканың стандарты. GitHub Actions, Fastlane, Bitrise, App Center — мобильді CI/CD инструменттері. Автоматты тесттер, build, дүкенге жүктеу — бәрі автоматты. Команда уақытын үнемдейді, адам қателерін жоятады.</p>
+
+<div class="info-box">
+  <div class="ib-title">📋 Жариялауға дайындық чек-листі</div>
+  <p>✅ Барлық тесттер өтуі керек. ✅ Privacy Policy URL бар болуы керек. ✅ Иконка 1024x1024 px болуы керек. ✅ Скриншоттар барлық экран өлшемдері үшін. ✅ App Store Review Guidelines-ті оқу. ✅ Crash-free rate 99%+ болуы керек.</p>
+</div>`,
+
+  // Lecture 15
+  `<h2>🤖 Заманауи тенденциялар: AI және AR</h2>
+<p>Мобильді разработканың болашағы жасанды интеллект (Artificial Intelligence) пен кеңейтілген шындықпен (Augmented Reality) тығыз байланысты. 2025 жылы Google, Apple, Meta сияқты технологиялық алыптар мобильді AI мен AR-ды негізгі даму бағыты деп жариялады. Осы технологияларды меңгерген разработкашылар жұмыс нарығында ерекше артықшылыққа ие болады.</p>
+
+<h3>On-device AI</h3>
+<p>On-device AI — бұлтқа сұрау жібермей, тікелей смартфонда іске қосылатын жасанды интеллект. Apple Neural Engine (iPhone A-chip), Google Tensor (Pixel) — арнайы AI процессорлары. TensorFlow Lite, Core ML — мобильді AI модельдері үшін фреймворктар. Артықшылықтары: интернетсіз жұмыс, жылдам нәтиже, деректер жергілікті — қауіпсіздік артады.</p>
+
+<div class="code-block"><pre><span class="cm">// TensorFlow Lite React Native мысалы</span>
+<span class="kw">import</span> * <span class="kw">as</span> tf <span class="kw">from</span> <span class="str">'@tensorflow/tfjs'</span>;
+<span class="kw">import</span> { bundleResourceIO } <span class="kw">from</span> <span class="str">'@tensorflow/tfjs-react-native'</span>;
+
+<span class="cm">// Моделді жүктеу</span>
+<span class="kw">const</span> loadModel = <span class="kw">async</span> () => {
+  <span class="kw">await</span> tf.ready();
+  <span class="kw">const</span> modelJSON = <span class="kw">require</span>(<span class="str">'./model/model.json'</span>);
+  <span class="kw">const</span> modelWeights = [<span class="kw">require</span>(<span class="str">'./model/group1-shard1of1.bin'</span>)];
+  <span class="kw">const</span> model = <span class="kw">await</span> tf.loadGraphModel(bundleResourceIO(modelJSON, modelWeights));
+  <span class="kw">return</span> model;
+};
+
+<span class="cm">// Суретті классификациялау</span>
+<span class="kw">const</span> classifyImage = <span class="kw">async</span> (imageUri) => {
+  <span class="kw">const</span> imageTensor = <span class="kw">await</span> imageToTensor(imageUri);
+  <span class="kw">const</span> predictions = model.predict(imageTensor);
+  <span class="kw">const</span> topClass = predictions.argMax(-1).dataSync()[0];
+  <span class="kw">return</span> CLASS_NAMES[topClass];
+};</pre></div>
+
+<h3>ARKit және ARCore</h3>
+<p>ARKit — Apple-дың iOS үшін кеңейтілген шындық фреймворкі. ARCore — Google-дың Android үшін AR фреймворкі. ViroReact — React Native-дегі AR/VR кітапханасы. IKEA Place, Snapchat фильтрлері, Pokemon Go — AR-дың коммерциялық сәтті мысалдары.</p>
+
+<h3>Generative AI интеграциясы</h3>
+<p>ChatGPT, Gemini, Claude сияқты LLM (Large Language Model) API-ларын мобильді қосымшаға интеграциялау тренді күшейіп келеді. AI чат-боттар, мазмұн генерациясы, ақылды іздеу — осы технология негізінде жасалуда. OpenAI API, Google Gemini API — мобильді разработкашылар үшін ашық.</p>
+
+<div class="info-box">
+  <div class="ib-title">🚀 Болашақ трендтер</div>
+  <p>2025-2030 жылдары мобильді разработканың ең маңызды трендтері: Edge AI, Spatial Computing (Apple Vision Pro), 5G/6G арқылы жаңа мүмкіндіктер, суперқосымшалар (WeChat үлгісіндегі), Web3/Blockchain интеграциясы.</p>
+</div>
+
+<h3>Курстың қорытындысы</h3>
+<p>Осы курс барысында сіз мобильді разработканың негіздерін — платформалар, UI/UX, React Native, Flutter, навигация, state management, API интеграциясы, деректер базасы, қауіпсіздік, тестілеу, оңтайландыру, жариялау және заманауи трендтер — меңгердіңіз. Бұл білім сізге нарықта бәсекеге қабілетті мобильді разработкашы болуға жеткілікті негіз береді.</p>
+<p>Алдыңғы қадам — меңгерген білімді практикада қолдану. Өзіңіздің мобильді қосымшаңызды жасаңыз, GitHub-қа жариялаңыз, портфолионы толтырыңыз. Сапалы портфолио — жақсы жұмыстың кепілі. Сәттілік тілейміз!</p>
+
+<div class="yellow-box">
+  <div class="ib-title">🎓 Сертификат</div>
+  <p>Барлық 15 бөлімді аяқтаған және 30 семинарды сәтті өткен студенттер MobileEdu сертификатын алады. Сертификат LinkedIn профиліне қосуға болады.</p>
+</div>`
+];
+
+const SEMINARS = [
+  // Section 1
+  [
+    {
+      type: "task",
+      title: "Семинар 1.1 — Мобильді экожүйені зерттеу",
+      tasks: [
+        {
+          num: 1,
+          title: "App Store мен Google Play зерттеу",
+          difficulty: "easy",
+          body: "App Store немесе Google Play-де кем дегенде 5 танымал категориядан (ойындар, финанс, денсаулық, білім, сауда) бір-бірден қосымша тауып, олардың ерекшеліктерін талдаңыз.",
+          steps: ["5 категория таңдаңыз", "Әр категориядан TOP-1 қосымшаны жүктеп алыңыз", "Монетизация түрін анықтаңыз", "UI/UX-ын бағалаңыз (1-10)", "Нәтижелерді кестеге жазыңыз"]
+        },
+        {
+          num: 2,
+          title: "Мобильді разработка жол картасы жасау",
+          difficulty: "med",
+          body: "Өзіңіздің мобильді разработкашы болу жол картаңызды (roadmap) жасаңыз. 6 ай, 1 жыл және 3 жыл жоспарын қаматамасыз етіңіз.",
+          steps: ["Ағымдағы деңгейіңізді бағалаңыз", "6 айлық мақсат қойыңыз", "Оқу ресурстарын анықтаңыз", "Портфолио жоспарын жасаңыз", "Ментор немесе оқу тобын табыңыз"]
+        }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 1.2 — Бірінші қосымшаны жоспарлау",
+      tasks: [
+        {
+          num: 1,
+          title: "Қосымша идеясын дамыту",
+          difficulty: "med",
+          body: "Өзіңіздің бірінші мобильді қосымшаңыздың идеясын ойластырыңыз. Мақсатты аудиторияны, проблемаларды және шешімдерді анықтаңыз. Бизнес моделін сипаттаңыз.",
+          steps: ["Шешетін проблеманы анықтаңыз", "Мақсатты аудиторияны сипаттаңыз", "3 бәсекелесті талдаңыз", "Негізгі функцияларды тізімдеңіз", "MVP (минимальды жарамды өнім) концепциясын жасаңыз"]
+        },
+        {
+          num: 2,
+          title: "Техникалық стекті таңдау",
+          difficulty: "hard",
+          body: "Жоспарланған қосымша үшін оңтайлы техникалық стекті таңдаңыз. Таңдауыңызды дәлелдеп, баламаларымен салыстырыңыз.",
+          steps: ["Native vs Cross-platform шешімін таңдаңыз", "Фронтенд технологиясын таңдаңыз", "Бэкенд және деректер базасын таңдаңыз", "3-ші тараптардың интеграциясын анықтаңыз", "Техникалық шешімді 1 беттік докument ретінде жазыңыз"]
+        }
+      ]
+    }
+  ],
+  // Section 2
+  [
+    {
+      type: "task",
+      title: "Семинар 2.1 — Платформа ерекшеліктерін зерттеу",
+      tasks: [
+        {
+          num: 1,
+          title: "iOS vs Android UI компоненттерін салыстыру",
+          difficulty: "easy",
+          body: "iOS мен Android-тің стандарт UI компоненттерін (батырмалар, деректер енгізу, навигация) скриншоттармен салыстырыңыз.",
+          steps: ["iOS HIG оқыңыз", "Android Material Design оқыңыз", "10 компонентті салыстырыңыз", "Кестеге жазыңыз", "Қорытынды жасаңыз"]
+        },
+        {
+          num: 2,
+          title: "Platform-specific функционалды зерттеу",
+          difficulty: "med",
+          body: "iOS-та ғана немесе Android-те ғана бар 5 функцияны зерттеп, мысалдармен сипаттаңыз. Разработкашы тұрғысынан маңыздылығын талдаңыз.",
+          steps: ["iOS ерекше функцияларын зерттеңіз", "Android ерекше функцияларын зерттеңіз", "Нақты қосымшалар мысалдарын табыңыз", "Разработка күрделілігін бағалаңыз", "Презентация жасаңыз"]
+        }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 2.2 — Даму ортасын орнату",
+      tasks: [
+        {
+          num: 1,
+          title: "Android Studio немесе Xcode орнату",
+          difficulty: "med",
+          body: "Компьютерге Android Studio немесе Xcode орнатыңыз, эмулятор/симуляторды конфигурациялаңыз.",
+          steps: ["IDE жүктеп алыңыз", "Орнатыңыз және конфигурациялаңыз", "SDK пакеттерін орнатыңыз", "Эмуляторды жасаңыз", "Hello World іске қосыңыз"]
+        },
+        {
+          num: 2,
+          title: "React Native жобасын жасау",
+          difficulty: "hard",
+          body: "npx react-native init арқылы жаңа жоба жасап, физикалық телефонда немесе эмуляторда іске қосыңыз.",
+          steps: ["Node.js v18+ орнатыңыз", "React Native CLI орнатыңыз", "Жаңа жоба жасаңыз", "Android/iOS-та іске қосыңыз", "Код өзгертіп, Hot Reload тексеріңіз"]
+        }
+      ]
+    }
+  ],
+  // Section 3
+  [
+    {
+      type: "task",
+      title: "Семинар 3.1 — UI прототипін жасау",
+      tasks: [
+        {
+          num: 1,
+          title: "Figma-да wireframe жасау",
+          difficulty: "easy",
+          body: "Мобильді қосымшаның 5 негізгі экранының wireframe-ін жасаңыз: Кіру, Тіркелу, Басты бет, Профиль, Параметрлер.",
+          steps: ["Figma тіркеліңіз (тегін)", "Мобильді фрейм жасаңыз", "5 экранның wireframe-ін жасаңыз", "Навигация прототипін жасаңыз", "Досыңызбен пайдаланушылық тестілеу өткізіңіз"]
+        },
+        {
+          num: 2,
+          title: "Түс палитрасы мен типографияны анықтау",
+          difficulty: "med",
+          body: "Өзіңіздің қосымшаңыз үшін бренд стилін жасаңыз: логотип, түс палитра, типография.",
+          steps: ["Coolors.co арқылы палитра жасаңыз", "2 шрифт таңдаңыз (заголовок + мәтін)", "Иконка стилін таңдаңыз", "Style Guide жасаңыз", "Dark mode нұсқасын жасаңыз"]
+        }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 3.2 — Accessibility және инклюзивті дизайн",
+      tasks: [
+        {
+          num: 1,
+          title: "Контраст коэффициентін тексеру",
+          difficulty: "easy",
+          body: "Таңдалған түс палитраның WCAG 2.1 стандарттарына сәйкестігін тексеріңіз. Contrast Ratio кемінде 4.5:1 болуы тиіс.",
+          steps: ["Webaim Contrast Checker пайдаланыңыз", "Барлық мәтін-фон жұптарын тексеріңіз", "Сәтсіз өткен жұптарды түзетіңіз", "Түс соқырлыққа симуляция жасаңыз", "Есеп жасаңыз"]
+        },
+        {
+          num: 2,
+          title: "VoiceOver/TalkBack мүмкіндіктерін зерттеу",
+          difficulty: "hard",
+          body: "iOS VoiceOver немесе Android TalkBack экран оқу функциясын қосып, танымал қосымшаны тек дыбыс арқылы пайдаланып көріңіз.",
+          steps: ["Accessibility функциясын қосыңыз", "Таңдалған қосымшаны тексеріңіз", "Мәселелерді тіркеңіз", "Accessibility Score бойынша бағалаңыз", "Жақсарту ұсыныстары жазыңыз"]
+        }
+      ]
+    }
+  ],
+  // Section 4
+  [
+    {
+      type: "task",
+      title: "Семинар 4.1 — React Native компоненттері",
+      tasks: [
+        {
+          num: 1,
+          title: "Профиль экранын жасау",
+          difficulty: "med",
+          body: "React Native-де пайдаланушы профилі экранын жасаңыз: аватар, аты, биография, статистика, редагерлеу батырмасы.",
+          steps: ["View, Text, Image компоненттерін пайдаланыңыз", "StyleSheet арқылы стиль жасаңыз", "Flexbox бағыттауды қолданыңыз", "TouchableOpacity батырмаларды жасаңыз", "ScrollView мен KeyboardAvoidingView қосыңыз"]
+        },
+        {
+          num: 2,
+          title: "FlatList арқылы қосымша тізімі",
+          difficulty: "hard",
+          body: "50 элементтен тұратын мобильді қосымшалар каталогын FlatList арқылы жасаңыз. Іздеу мен сортировка функционалы болуы тиіс.",
+          steps: ["Mock деректер жасаңыз", "FlatList компонентін конфигурациялаңыз", "Custom renderItem жасаңыз", "Іздеу функционалы қосыңыз", "Pull-to-refresh қосыңыз"]
+        }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 4.2 — Hooks және State",
+      tasks: [
+        {
+          num: 1,
+          title: "Форма жасау және валидация",
+          difficulty: "med",
+          body: "Тіркелу формасын жасаңыз: аты, email, пароль. Нақты уақытта валидация жасаңыз және қателерді көрсетіңіз.",
+          steps: ["useState hooks пайдаланыңыз", "Email regex валидациясы", "Пароль күші индикаторы", "Барлық өріс толтырылмаса батырманы disable ету", "Табысты тіркелу хабарламасы"]
+        },
+        {
+          num: 2,
+          title: "useEffect API сұрауы",
+          difficulty: "hard",
+          body: "JSONPlaceholder API-сінен деректер алып, тізімде көрсетіңіз. Loading, Error және Empty state жағдайларын өңдеңіз.",
+          steps: ["useEffect арқылы API сұрауы", "Loading spinner қосыңыз", "Error handling жасаңыз", "FlatList-те деректерді көрсетіңіз", "Retry батырмасын қосыңыз"]
+        }
+      ]
+    }
+  ],
+  // Section 5
+  [
+    {
+      type: "task",
+      title: "Семинар 5.1 — Flutter негіздері",
+      tasks: [
+        {
+          num: 1,
+          title: "Flutter SDK орнату және алғашқы қосымша",
+          difficulty: "easy",
+          body: "Flutter SDK орнатыңыз, flutter doctor арқылы ортаны тексеріңіз, алғашқы Flutter қосымшасын жасаңыз.",
+          steps: ["Flutter SDK жүктеп алыңыз", "PATH конфигурациясын жасаңыз", "flutter doctor іске қосыңыз", "Counter app-ті зерттеңіз", "Кастомизациялаңыз"]
+        },
+        {
+          num: 2,
+          title: "Dart тілін үйрену",
+          difficulty: "med",
+          body: "Dart тілінің негізгі конструкцияларын — типтер, функциялар, класстар, Future — зерттеп, мысалдар жасаңыз.",
+          steps: ["DartPad.dev пайдаланыңыз", "10 негізгі конструкциямен мысал жасаңыз", "List операциялары (map, filter, reduce)", "Async/await мысалдары", "Oop: класс, наследование, миксины"]
+        }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 5.2 — Flutter Widget жасау",
+      tasks: [
+        {
+          num: 1,
+          title: "Custom Card Widget",
+          difficulty: "med",
+          body: "Реиспользуемы курс карточкасы Widget жасаңыз: сурет, тақырып, сипаттама, рейтинг, бағасы.",
+          steps: ["StatelessWidget жасаңыз", "Constructor параметрлерін анықтаңыз", "BoxDecoration стиль жасаңыз", "Hero animation қосыңыз", "Dark mode қолдайды"]
+        },
+        {
+          num: 2,
+          title: "StatefulWidget мысалы",
+          difficulty: "hard",
+          body: "Like/Dislike батырмасы бар посттар тізімін жасаңыз. Лайктар санын нақты уақытта жаңартыңыз.",
+          steps: ["StatefulWidget жасаңыз", "setState() дұрыс пайдалану", "AnimatedContainer анимациясы", "shared_preferences-та сақтау", "Оффлайн жұмыс жасайды"]
+        }
+      ]
+    }
+  ],
+  // Section 6-15: Condensed but meaningful
+  [
+    {
+      type: "task",
+      title: "Семинар 6.1 — Stack Navigator жасау",
+      tasks: [
+        { num: 1, title: "Курс каталогы навигациясы", difficulty: "med", body: "React Navigation Stack Navigator арқылы курстар тізімінен курс детальына өтетін навигация жасаңыз. Анимация мен transition эффектілер қосыңыз.", steps: ["Stack Navigator конфигурациясы", "Екі экран жасаңыз", "Параметрлерді беру", "Back button стиль", "Custom transition"] },
+        { num: 2, title: "Tab + Stack combined навигация", difficulty: "hard", body: "Tab Navigator ішінде Stack Navigator орналасқан күрделі навигация структурасын жасаңыз. Bottom tab 3 секция болуы тиіс.", steps: ["Tab Navigator жасаңыз", "Әр tab-та Stack Navigator", "Tab иконкаларын кастомизациялаңыз", "Badge notification қосыңыз", "Deep link конфигурациясы"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 6.2 — Drawer навигациясы",
+      tasks: [
+        { num: 1, title: "Бүйір меню жасау", difficulty: "med", body: "Drawer Navigator арқылы бүйір навигациялық меню жасаңыз. Пайдаланушы аватары мен аты, меню элементтері болуы тиіс.", steps: ["Drawer Navigator орнату", "Custom DrawerContent", "Пайдаланушы ақпаратын көрсету", "Белсенді элементті белгілеу", "Drawer жабу логикасы"] },
+        { num: 2, title: "Modal экрандар", difficulty: "hard", body: "Кескіннің үстінде ашылатын Modal экрандарды жасаңыз: растау диалогы, сурет көру, форма modal.", steps: ["Modal Stack Navigator", "Backdrop жасаңыз", "Dismiss on tap", "Swipe down to close", "Keyboard avoid"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 7.1 — Redux Toolkit",
+      tasks: [
+        { num: 1, title: "Redux store жасау", difficulty: "med", body: "Redux Toolkit арқылы Shopping Cart (сатып алу себеті) state-ін жасаңыз. Товар қосу, жою, саны өзгерту функциялары болуы тиіс.", steps: ["configureStore жасау", "cartSlice жасау", "Actions анықтаңыз", "Reducers жазыңыз", "useSelector мен useDispatch пайдалану"] },
+        { num: 2, title: "Async thunk — API деректері", difficulty: "hard", body: "createAsyncThunk арқылы API-дан деректер алатын Redux action жасаңыз. Loading/success/error state-терін басқарыңыз.", steps: ["createAsyncThunk жасаңыз", "extraReducers конфигурациясы", "Loading state UI", "Error handling", "Retry механизмі"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 7.2 — Context API vs Redux",
+      tasks: [
+        { num: 1, title: "Theme Context жасау", difficulty: "easy", body: "Dark/Light режим ауыстыратын Theme Context жасаңыз. Барлық қосымша тема өзгерісіне жауап беруі тиіс.", steps: ["createContext", "ThemeProvider жасаңыз", "useTheme custom hook", "Барлық компонентте", "AnimatedSwitch"] },
+        { num: 2, title: "Performance салыстыру", difficulty: "hard", body: "Context API мен Redux-тың өнімділігін салыстыратын тест жазыңыз. 1000 рет state жаңартылғанда render саны тексеріңіз.", steps: ["Profiler API", "React.memo тест", "useMemo тест", "Render count мониторинг", "Нәтижелер есебі"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 8.1 — REST API интеграциясы",
+      tasks: [
+        { num: 1, title: "Axios instance жасау", difficulty: "med", body: "API базалық URL, timeout, authentication header автоматты қосу, request/response interceptor бар Axios instance жасаңыз.", steps: ["axios.create() конфигурация", "Request interceptor — token", "Response interceptor — 401 handling", "Error transformer", "Retry логика"] },
+        { num: 2, title: "React Query интеграциясы", difficulty: "hard", body: "React Query арқылы server state-ін басқарыңыз. Кэштеу, автоматты refetch, pagination жасаңыз.", steps: ["QueryClient жасаңыз", "useQuery hook", "useMutation hook", "Infinite scroll pagination", "Optimistic update"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 8.2 — GraphQL",
+      tasks: [
+        { num: 1, title: "Apollo Client орнату", difficulty: "med", body: "Apollo Client конфигурациялап, GitHub GraphQL API-сіне қосылыңыз. Репозиторийлер тізімін шығарыңыз.", steps: ["Apollo Client орнату", "InMemoryCache конфигурация", "useQuery hook", "GraphQL query жазу", "Деректерді UI-да көрсету"] },
+        { num: 2, title: "Subscription (нақты уақыт)", difficulty: "hard", body: "GraphQL Subscription арқылы нақты уақытта хабарламалар алатын чат компонентін жасаңыз.", steps: ["WebSocket link конфигурация", "useSubscription hook", "Хабарламалар тізімі", "Жаңа хабарлама scroll", "Connection status"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 9.1 — SQLite мобильді деректер базасы",
+      tasks: [
+        { num: 1, title: "Тапсырмалар тізімі қосымшасы", difficulty: "med", body: "SQLite арқылы тапсырмалар (Todo) қосымшасы жасаңыз. CRUD операциялары: жасау, оқу, жаңарту, жою.", steps: ["expo-sqlite орнату", "Кесте жасау (CREATE TABLE)", "Insert, Select, Update, Delete", "FlatList-те деректер", "Оффлайн жұмыс"] },
+        { num: 2, title: "Миграция жүйесі", difficulty: "hard", body: "Деректер базасы схемасын өзгерту үшін миграция жүйесін жасаңыз. Нұсқаларды бақылаңыз.", steps: ["Нұсқа кестесі жасаңыз", "Migration файлдар структурасы", "Automatic migration", "Data preservation тестілеу", "Rollback механизмі"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 9.2 — Firebase Firestore",
+      tasks: [
+        { num: 1, title: "Firestore CRUD операциялары", difficulty: "med", body: "Firebase Firestore арқылы блог посттарын жасаңыз, оқыңыз, жаңартыңыз, жойыңыз.", steps: ["Firebase жобасын жасаңыз", "@react-native-firebase орнату", "Коллекция жасаңыз", "CRUD операциялары", "Security Rules"] },
+        { num: 2, title: "Нақты уақыт тыңдаушы", difficulty: "hard", body: "onSnapshot арқылы Firestore деректерін нақты уақытта тыңдайтын чат жасаңыз.", steps: ["onSnapshot hook жасаңыз", "Хабарламалар тізімі", "Жаңа хабарлама жіберу", "Online/offline status", "Хабарлама жою"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 10.1 — JWT аутентификациясы",
+      tasks: [
+        { num: 1, title: "Толық аутентификация ағыны", difficulty: "med", body: "Тіркелу, кіру, токен сақтау, токен жаңарту, шығу — толық аутентификация циклін жасаңыз.", steps: ["Auth context жасаңыз", "SecureStore арқылы сақтау", "Token refresh interceptor", "Protected routes", "Logout барлық құрылғыда"] },
+        { num: 2, title: "Биометриялық аутентификация", difficulty: "hard", body: "Face ID / Touch ID / Отпечаток саусақ арқылы кіру функциясын жасаңыз.", steps: ["expo-local-authentication орнату", "Availability тексеру", "Биометрия сұрау UI", "Fallback — пароль", "Keychain интеграция"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 10.2 — Қауіпсіздік аудиті",
+      tasks: [
+        { num: 1, title: "SSL Certificate Pinning", difficulty: "hard", body: "Man-in-the-middle шабуылдарынан қорғану үшін SSL pinning жасаңыз.", steps: ["Certificate алыңыз", "react-native-ssl-pinning орнату", "Pinning конфигурациясы", "Тестілеу", "Жаңарту стратегиясы"] },
+        { num: 2, title: "Деректерді шифрлау", difficulty: "hard", body: "Пайдаланушы деректерін AES-256 шифрлаумен сақтаңыз.", steps: ["react-native-crypto орнату", "Шифрлеу функциясы", "Дешифрлеу функциясы", "Key management", "Тестілеу"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 11.1 — Firebase Push хабарламалар",
+      tasks: [
+        { num: 1, title: "FCM токенін алу және сақтау", difficulty: "med", body: "FCM токенін алу, серверге жіберу, жаңарту логикасын жасаңыз. Разрешение сұрауды да қарастырыңыз.", steps: ["@react-native-firebase/messaging", "Рұқсат сұрау", "Token алу", "Server-ге жіберу", "Token refresh"] },
+        { num: 2, title: "Local Notifications", difficulty: "hard", body: "Жоспарланған жергілікті хабарламалар жасаңыз: күнделікті еске салғыш, жаттығу таймері.", steps: ["notifee кітапхана орнату", "Channel жасаңыз", "Scheduled notification", "Recurring reminder", "Cancel/update"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 11.2 — Background Tasks",
+      tasks: [
+        { num: 1, title: "Фондық деректер синхронизациясы", difficulty: "hard", body: "Қосымша фонда болғанда серверден деректерді синхронизациялайтын Background Task жасаңыз.", steps: ["react-native-background-fetch орнату", "Task конфигурациясы", "API сұрауы", "Деректерді сақтау", "Battery optimization"] },
+        { num: 2, title: "App State мониторинг", difficulty: "med", body: "AppState API арқылы қосымша алдыңғы/фондық планға өткенде логика іске қосыңыз.", steps: ["AppState.addEventListener", "foreground/background handling", "Timer pause/resume", "Analytics event", "Session tracking"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 12.1 — Unit тестілеу",
+      tasks: [
+        { num: 1, title: "Утилита функцияларды тестілеу", difficulty: "easy", body: "Телефон нөмірін форматтайтын, жасты есептейтін, email валидациялайтын функцияларға unit тесттер жазыңыз.", steps: ["Jest конфигурациясы", "Test файлдарын жасаңыз", "Позитивті тесттер", "Негативті тесттер", "Edge cases"] },
+        { num: 2, title: "React компоненттерін тестілеу", difficulty: "hard", body: "@testing-library/react-native арқылы LoginScreen компонентін тестілеңіз.", steps: ["render() тест", "fireEvent тест", "waitFor async тест", "mock функциялар", "Snapshot тест"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 12.2 — E2E тестілеу Detox",
+      tasks: [
+        { num: 1, title: "Detox орнату және конфигурация", difficulty: "hard", body: "Detox E2E тестілеу ортасын орнатыңыз. Алғашқы E2E тестті жазыңыз.", steps: ["Detox орнату", ".detoxrc.json конфигурация", "Эмулятор бэйлд", "Алғашқы тест жазу", "CI-ға қосу"] },
+        { num: 2, title: "Кіру ағынын тестілеу", difficulty: "hard", body: "Email мен пароль арқылы кіру ағынын толықтай E2E тестілеңіз.", steps: ["element() арқылы табу", "typeText арқылы енгізу", "tap батырмасын басу", "waitFor assert", "Screenshot on fail"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 13.1 — Render оңтайландыру",
+      tasks: [
+        { num: 1, title: "Profiler арқылы баяу компонент табу", difficulty: "med", body: "React DevTools Profiler пайдаланып, қосымшадағы ең баяу рендерленетін компонентті табыңыз.", steps: ["Profiler орнату", "Recording жасаңыз", "Flame graph талдау", "Баяу компонент идентификация", "React.memo оңтайландыру"] },
+        { num: 2, title: "useMemo мен useCallback", difficulty: "hard", body: "useMemo мен useCallback пайдаланып, компонент рендер санын азайтыңыз. Before/After жылдамдыңызды өлшеңіз.", steps: ["render count логирование", "useMemo енгізу", "useCallback енгізу", "Performance сравнение", "Нәтиже есебі"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 13.2 — Жад оңтайландыруы",
+      tasks: [
+        { num: 1, title: "Memory leak тексеру", difficulty: "hard", body: "Flipper Memory Plugin арқылы memory leak-терді тауып, жойыңыз.", steps: ["Flipper орнату", "Memory heap snapshot", "Leak идентификация", "useEffect cleanup", "Нәтижені тексеру"] },
+        { num: 2, title: "Сурет оңтайландыруы", difficulty: "med", body: "react-native-fast-image мен lazy loading арқылы сурет жүктеуді оңтайландырыңыз.", steps: ["Fast Image орнату", "Cache стратегиясы", "Placeholder жасаңыз", "WebP форматы", "Bundle size тексеру"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 14.1 — Release build дайындау",
+      tasks: [
+        { num: 1, title: "Android release APK/AAB жасау", difficulty: "med", body: "Подписанный Android release build жасаңыз. Keystore жасаңыз, Gradle конфигурациялаңыз.", steps: ["Keystore жасаңыз", "build.gradle конфигурация", "bundleRelease іске қосу", "AAB файлын тексеру", "Play Console-ге жүктеу"] },
+        { num: 2, title: "Fastlane CI/CD баптау", difficulty: "hard", body: "Fastlane арқылы автоматты build пен deploy pipeline жасаңыз.", steps: ["Fastlane орнату", "Fastfile жасаңыз", "Lane конфигурациясы", "GitHub Actions интеграция", "Slack хабарлама"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 14.2 — App Store Optimization",
+      tasks: [
+        { num: 1, title: "ASO аудиті", difficulty: "easy", body: "Нарықтағы 3 бәсекелестің ASO-сын талдаңыз: кілт сөздер, сипаттама, скриншоттар, рейтинг.", steps: ["AppFollow немесе Sensor Tower", "Кілт сөз зерттеу", "Скриншот талдаулары", "Rating/Review стратегия", "Жақсарту ұсыныстары"] },
+        { num: 2, title: "Метадеректер оңтайландыруы", difficulty: "med", body: "Қосымшаңыздың App Store/Play Store метадеректерін оңтайландырыңыз: атауы, сипаттама, тегтер.", steps: ["Кілт сөз тізімі жасаңыз", "Тақырып оңтайландыруы", "Сипаттама жазыңыз", "Скриншоттар жасаңыз", "Нәтижені бақылау"] }
+      ]
+    }
+  ],
+  [
+    {
+      type: "task",
+      title: "Семинар 15.1 — TensorFlow Lite интеграциясы",
+      tasks: [
+        { num: 1, title: "Суретті классификациялайтын AI", difficulty: "hard", body: "TensorFlow Lite моделін пайдаланып, телефон камерасынан алынған суретті классификациялайтын функция жасаңыз.", steps: ["TFLite модель орнату", "Camera API қосу", "Сурет preprocessing", "Model inference", "Нәтижелерді UI-да көрсету"] },
+        { num: 2, title: "Text Generation — LLM API", difficulty: "hard", body: "OpenAI немесе Gemini API-сін мобильді қосымшаға интеграциялаңыз. Чат интерфейсі жасаңыз.", steps: ["API key қауіпсіз сақтау", "HTTP request жіберу", "Streaming response", "Чат UI жасаңыз", "History сақтау"] }
+      ]
+    },
+    {
+      type: "task",
+      title: "Семинар 15.2 — AR функционал",
+      tasks: [
+        { num: 1, title: "ARKit/ARCore — объект орналастыру", difficulty: "hard", body: "ViroReact немесе expo-ar арқылы 3D объектіні нақты дүниеге орналастыратын AR функциясын жасаңыз.", steps: ["AR кітапхана орнату", "Camera permission", "Surface detection", "3D model load", "Object placement"] },
+        { num: 2, title: "Жобаны қорытындылау", difficulty: "med", body: "Курс барысында алған барлық білімді біріктіре отырып, толыққанды мобильді қосымша жасаңыз. Міндетті функциялар тізімін орындаңыз.", steps: ["Аутентификация", "API интеграциясы", "SQLite деректер базасы", "Push хабарламалар", "App Store-ға дайындық"] }
+      ]
+    }
+  ]
+];
+
+// Quiz questions per section
+const QUIZZES = [
+  // Quiz 1
+  [
+    { q: "Бірінші iPhone қай жылы шығарылды?", opts: ["2005","2006","2007","2008"], ans: 2 },
+    { q: "App Store-да қанша қосымша бар?", opts: ["500К+","1М+","2.2М+","5М+"], ans: 2 },
+    { q: "Native қосымшалардың басты артықшылығы не?", opts: ["Арзандық","Жоғары өнімділік","Тез разработка","Бір код база"], ans: 1 },
+    { q: "PWA нені білдіреді?", opts: ["Premium Web App","Progressive Web App","Pro Web Application","Private Web Access"], ans: 1 },
+    { q: "Android қай жылы шықты?", opts: ["2006","2007","2008","2009"], ans: 2 },
+    { q: "Cross-platform разработканың артықшылығы не?", opts: ["Жоғары өнімділік","Бір код - екі платформа","Барлық мүмкіндіктер","Арзан тестілеу"], ans: 1 },
+    { q: "Мобильді қосымша жасау процесінің бірінші кезеңі?", opts: ["Кодтау","Тестілеу","Идея мен мақсат","Жариялау"], ans: 2 },
+    { q: "React Native жасаған компания?", opts: ["Google","Apple","Meta (Facebook)","Microsoft"], ans: 2 },
+    { q: "Flutter қандай тілді қолданады?", opts: ["JavaScript","Dart","Swift","Kotlin"], ans: 1 },
+    { q: "Мобильді монетизацияның ең кең тараған тәсілі?", opts: ["Тек сатып алу","Freemium + жарнама","Тек жазылым","Тек in-app purchase"], ans: 1 }
+  ],
+  // Quiz 2
+  [
+    { q: "iOS-тың ресми разработка тілі?", opts: ["Java","Kotlin","Swift","Objective-C"], ans: 2 },
+    { q: "Android-тің ресми разработка тілі?", opts: ["Java","Swift","Kotlin","Dart"], ans: 2 },
+    { q: "Apple Developer Program жылдық төлемі?", opts: ["$25","$49","$99","$199"], ans: 2 },
+    { q: "Google Play тіркелу төлемі?", opts: ["$10","$25","$50","$99"], ans: 1 },
+    { q: "iOS Activity lifecycle-дағы бірінші кезең?", opts: ["viewWillAppear","viewDidAppear","viewDidLoad","viewWillLoad"], ans: 2 },
+    { q: "Android Activity lifecycle-дағы бірінші кезең?", opts: ["onStart","onResume","onCreate","onInit"], ans: 2 },
+    { q: "Қазақстанда Android нарықтық үлесі?", opts: ["50%","60%","72%","85%"], ans: 2 },
+    { q: "HIG нені білдіреді?", opts: ["High Interface Guide","Human Interface Guidelines","HTML Interface Guide","Hybrid Interface Generator"], ans: 1 },
+    { q: "Material Design жасаған компания?", opts: ["Apple","Facebook","Google","Microsoft"], ans: 2 },
+    { q: "iOS Swift тілі қай жылы таныстырылды?", opts: ["2012","2013","2014","2015"], ans: 2 }
+  ],
+  // Quiz 3
+  [
+    { q: "UI нені білдіреді?", opts: ["User Interaction","User Interface","Universal Integration","Unified Input"], ans: 1 },
+    { q: "UX нені білдіреді?", opts: ["User Experience","User Expertise","Unique Extension","Universal Exchange"], ans: 0 },
+    { q: "WCAG контраст коэффициенті минимумы?", opts: ["2:1","3:1","4.5:1","6:1"], ans: 2 },
+    { q: "Figma негізінен не үшін қолданылады?", opts: ["Кодтау","UI/UX дизайн","Database","Server"], ans: 1 },
+    { q: "Material Design 3 басқа аты?", opts: ["Material Plus","Material Next","Material You","Material X"], ans: 2 },
+    { q: "Responsive design не үшін керек?", opts: ["Жылдамдық","Әртүрлі экран өлшемдері","Батарея","Желі"], ans: 1 },
+    { q: "HIG-тің Clarity принципі не дейді?", opts: ["Анық мәтін мен функциялар","Анық код","Анық деректер","Анық навигация"], ans: 0 },
+    { q: "Typography иерархиясындағы H1 өлшемі?", opts: ["16px","24px","32px","48px"], ans: 2 },
+    { q: "Прототип не үшін жасалады?", opts: ["Жылдам кодтау","Тестілеуден бұрын тексеру","Деректер сақтау","Performance тест"], ans: 1 },
+    { q: "Dark mode UI деген не?", opts: ["Ескі дизайн","Қара фонды тема","Жарнамасыз режим","Офлайн режим"], ans: 1 }
+  ],
+  // Quizzes 4-15 (simplified but correct)
+  [
+    { q: "React Native-ді жасаған компания?", opts: ["Google","Apple","Meta","Microsoft"], ans: 2 },
+    { q: "View компоненті не үшін?", opts: ["Мәтін","Контейнер","Сурет","Батырма"], ans: 1 },
+    { q: "StyleSheet.create() не береді?", opts: ["CSS","Оңтайландырылған стиль","Анимация","Навигация"], ans: 1 },
+    { q: "FlatList не үшін оңтайлы?", opts: ["Шағын тізімдер","Үлкен деректер","Бейнелер","Карталар"], ans: 1 },
+    { q: "useState hook не істейді?", opts: ["API сұрайды","State жарылады","Навигациялайды","Стиль береді"], ans: 1 },
+    { q: "Props өзгере ала ма?", opts: ["Иә","Жоқ","Кейде","Тек useState арқылы"], ans: 1 },
+    { q: "useEffect қашан орындалады?", opts: ["Тек бір рет","Render кезінде","State/prop өзгергенде","Навигацияда"], ans: 2 },
+    { q: "TouchableOpacity не үшін?", opts: ["Мәтін","Басылатын элемент","Сурет","Форма"], ans: 1 },
+    { q: "keyExtractor prop не береді?", opts: ["Стиль","Уникалды ID","Анимация","Навигация"], ans: 1 },
+    { q: "React Native-де layout жүйесі?", opts: ["Grid","Flexbox","Table","Float"], ans: 1 }
+  ],
+  [
+    { q: "Flutter-ді жасаған компания?", opts: ["Meta","Apple","Google","JetBrains"], ans: 2 },
+    { q: "Flutter негізгі тілі?", opts: ["Swift","Kotlin","Dart","TypeScript"], ans: 2 },
+    { q: "Flutter-де барлық нәрсе не?", opts: ["Component","Widget","View","Element"], ans: 1 },
+    { q: "StatelessWidget өзгере ала ма?", opts: ["Иә","Жоқ","setState арқылы","Тек props"], ans: 1 },
+    { q: "pub.dev не?", opts: ["IDE","Package репозиторийі","Дизайн жүйесі","Database"], ans: 1 },
+    { q: "flutter pub get не істейді?", opts: ["Компиляция","Пакеттер орнату","Тест іске қосу","Build"], ans: 1 },
+    { q: "setState() не істейді?", opts: ["API сұрайды","UI қайта рендерлейді","Навигациялайды","Файл сақтайды"], ans: 1 },
+    { q: "MaterialApp не?", opts: ["Widget","Package","Database","API"], ans: 0 },
+    { q: "Flutter render engine аты?", opts: ["Metal","Skia/Impeller","WebGL","OpenGL"], ans: 1 },
+    { q: "Dart-та final мен const айырмасы?", opts: ["Жоқ","final runtime, const compile-time","Бірдей","const runtime"], ans: 1 }
+  ],
+  [
+    { q: "Stack Navigator не істейді?", opts: ["Tab жасайды","Экрандар стегін басқарады","Drawer ашады","Modal жасайды"], ans: 1 },
+    { q: "Tab Navigator қай жерде орналасады?", opts: ["Ортада","Жоғарыда немесе төменде","Бүйірде","Жоқ жерде"], ans: 1 },
+    { q: "Deep Linking не?", opts: ["Тереңдетілген код","Сыртқы сілтемемен бет ашу","Деректер базасы","Желі"], ans: 1 },
+    { q: "React Navigation ең танымал навигация кітапхана ма?", opts: ["Иә","Жоқ","Кейде","Тек Android"], ans: 0 },
+    { q: "Drawer Navigator қалай ашылады?", opts: ["Жоғарыдан","Төменнен","Бүйірден","Ортадан"], ans: 2 },
+    { q: "Modal Navigation не?", opts: ["Жаңа экран","Үстіне ашылатын экран","Tab","Stack"], ans: 1 },
+    { q: "navigate() функциясы не істейді?", opts: ["Деректер алады","Экранды ашады","Стиль береді","API сұрайды"], ans: 1 },
+    { q: "goBack() функциясы не?", opts: ["Алдыңғы экранға оралу","Басты бетке","Шығу","Жою"], ans: 0 },
+    { q: "Navigation params не үшін?", opts: ["Стиль беру","Экранға деректер беру","Анимация","Сақтау"], ans: 1 },
+    { q: "NavigationContainer не?", opts: ["Компонент","Навигация контексті провайдері","Стиль","Widget"], ans: 1 }
+  ],
+  [
+    { q: "Redux 3 принципінің бірі?", opts: ["Multiple stores","Single Source of Truth","Mutable state","Direct mutation"], ans: 1 },
+    { q: "Redux-та деректер қалай өзгереді?", opts: ["Тікелей","Action арқылы","setState арқылы","API арқылы"], ans: 1 },
+    { q: "Reducer не?", opts: ["Action жіберуші","Таза функция — state өзгертуші","UI компоненті","API клиент"], ans: 1 },
+    { q: "useSelector не?", opts: ["Dispatch жіберу","Store-дан деректер алу","Action жасау","Middleware"], ans: 1 },
+    { q: "useDispatch ne?", opts: ["Деректер алу","Action жіберу","Reducer","Store жасау"], ans: 1 },
+    { q: "MobX-тың негізгі концепциясы?", opts: ["Reducers","Observable + Action + Computed","Context + Provider","Hooks"], ans: 1 },
+    { q: "Context API Redux-тан айырмасы?", opts: ["Жылдамырақ","Жеңілірек, аз boilerplate","Күшті","Үлкен жобалар"], ans: 1 },
+    { q: "createAsyncThunk не үшін?", opts: ["Sync actions","Async operations Redux-та","API client","State initialization"], ans: 1 },
+    { q: "Redux DevTools не береді?", opts: ["Performance","State debug инструменттері","UI компоненттер","API тест"], ans: 1 },
+    { q: "Zustand Redux-тан не жеңілдіктері бар?", opts: ["Жылдамырақ","Аз конфигурация","Байланысты","Бесплатно"], ans: 1 }
+  ],
+  [
+    { q: "REST API-дағы GET методы не?", opts: ["Жасау","Алу","Жаңарту","Жою"], ans: 1 },
+    { q: "REST API-дағы POST методы не?", opts: ["Жасау","Алу","Жаңарту","Жою"], ans: 0 },
+    { q: "HTTP 401 статус коды не?", opts: ["Сервер қатесі","Рұқсат жоқ","Табылмады","Жақсы"], ans: 1 },
+    { q: "HTTP 404 статус коды не?", opts: ["OK","Unauthorized","Not Found","Server Error"], ans: 2 },
+    { q: "GraphQL-дің REST-тен артықшылығы?", opts: ["Жылдамырақ","Клиент өзі деректер алады","Тегін","Оңай"], ans: 1 },
+    { q: "Axios interceptor не?", opts: ["Widget","Request/response ортасына кіру","State","Навигация"], ans: 1 },
+    { q: "React Query не?", opts: ["UI кітапхана","Server state management","Routing","State"], ans: 1 },
+    { q: "API кэштеу неге керек?", opts: ["Дизайн","Желіні үнемдеу","Код тазалық","Security"], ans: 1 },
+    { q: "async/await не үшін?", opts: ["Синхронды код","Асинхронды кодты ыңғайлы жазу","Компиляция","Стиль"], ans: 1 },
+    { q: "JSON.stringify() не?", opts: ["JSON парсинг","Объектті JSON-ға айналдыру","API сұрау","Сақтау"], ans: 1 }
+  ],
+  [
+    { q: "SQLite мобильді-де не?", opts: ["Бұлттық DB","Жергілікті реляциялық DB","NoSQL","In-memory"], ans: 1 },
+    { q: "AsyncStorage нені сақтайды?", opts: ["Файлдар","Кілт-мән жұбы","Суреттер","Видео"], ans: 1 },
+    { q: "Firebase Firestore не?", opts: ["Реляциялық DB","NoSQL бұлттық DB","SQL сервер","Local DB"], ans: 1 },
+    { q: "CRUD нені білдіреді?", opts: ["Create Read Update Delete","Connect Route Use Deploy","Code Run Unit Debug","Custom Route URL Data"], ans: 0 },
+    { q: "onSnapshot не?", opts: ["One-time query","Нақты уақыт тыңдаушы","Security rule","Index"], ans: 1 },
+    { q: "SQLite-те кесте жасау командасы?", opts: ["NEW TABLE","INSERT TABLE","CREATE TABLE","MAKE TABLE"], ans: 2 },
+    { q: "Realm DB-дің артықшылығы?", opts: ["Тегін","Жылдам, object-based","Кішірек","Қауіпсіз"], ans: 1 },
+    { q: "WatermelonDB не үшін арнайы?", opts: ["Кіші деректер","Мобильді үлкен деректер","Бұлт","API"], ans: 1 },
+    { q: "Миграция деген не?", opts: ["DB Schema өзгерту","Деректер сақтау","API жаңарту","Код тазалау"], ans: 0 },
+    { q: "JSON.parse() не?", opts: ["JSON жасау","JSON-нан объект жасау","Сақтау","API"], ans: 1 }
+  ],
+  [
+    { q: "JWT неден тұрады?", opts: ["2 бөлік","3 бөлік","4 бөлік","1 бөлік"], ans: 1 },
+    { q: "Access Token ұзақтығы?", opts: ["5 минут","15 минут","1 сағат","1 күн"], ans: 1 },
+    { q: "OAuth 2.0 не?", opts: ["Шифрлау","Үшінші тараппен аутент. протоколы","Database","API"], ans: 1 },
+    { q: "Токендерді қай жерде сақтамау керек?", opts: ["Keychain","Keystore","AsyncStorage","SecureStore"], ans: 2 },
+    { q: "BiometricAuth не?", opts: ["Пароль","Саусақ ізі/Face ID аутентификация","SMS код","Email"],  ans: 1 },
+    { q: "SSL pinning неден қорғайды?", opts: ["XSS","Man-in-the-middle","Injection","Overflow"], ans: 1 },
+    { q: "HTTPS HTTP-тан айырмасы?", opts: ["Жылдам","Шифрланған","Тегін","Жаңа"], ans: 1 },
+    { q: "Refresh Token не үшін?", opts: ["Жаңа пайдаланушы","Access Token жаңарту","Logout","Registration"], ans: 1 },
+    { q: "Expo SecureStore не?", opts: ["File storage","Шифрланған сақтау","Database","Cache"], ans: 1 },
+    { q: "AES-256 не?", opts: ["Hash function","Шифрлеу алгоритмі","Compression","Network protocol"], ans: 1 }
+  ],
+  [
+    { q: "FCM нені білдіреді?", opts: ["Facebook Cloud Messaging","Firebase Cloud Messaging","Fast Cloud Message","Forward Cloud Mobile"], ans: 1 },
+    { q: "APNs не?", opts: ["Android Push Notifications","Apple Push Notification service","API Push Notes","App Push Network"], ans: 1 },
+    { q: "Push хабарлама рұқсаты кім береді?", opts: ["Жүйе","Пайдаланушы","Разработкашы","Дүкен"], ans: 1 },
+    { q: "Local notification серверсіз жұмыс істей ала ма?", opts: ["Жоқ","Иә","Тек WiFi","Тек Android"], ans: 1 },
+    { q: "Background Fetch не?", opts: ["Суреттерді алу","Фонда жұмыс жасау","Деректер сақтау","Push"], ans: 1 },
+    { q: "AppState.currentState мәндері?", opts: ["on/off","active/background/inactive","open/close","run/stop"], ans: 1 },
+    { q: "Push CTR нені өлшейді?", opts: ["Жүктелім","Хабарламаны ашу пайызы","Жылдамдық","Жад"], ans: 1 },
+    { q: "Scheduled notification не?", opts: ["Бірден жіберілетін","Уақытта жоспарланған","Server notification","Silent"], ans: 1 },
+    { q: "Data message vs Notification message айырмасы?", opts: ["Жоқ","Data — қосымша өңдейді, Notif — автомат","Жылдамдық","Өлшем"], ans: 1 },
+    { q: "Push хабарлама күніне максимум қанша?", opts: ["1","3","10","Шексіз"], ans: 1 }
+  ],
+  [
+    { q: "Jest не?", opts: ["UI framework","JavaScript тест фреймворкі","State management","API client"], ans: 1 },
+    { q: "Unit test не тестілейді?", opts: ["Тұтас қосымша","Бір функция немесе компонент","Database","API"], ans: 1 },
+    { q: "E2E тест не?", opts: ["Unit тест","Тұтас пайдаланушы ағыны","API тест","Unit + Integration"], ans: 1 },
+    { q: "Detox не тестілейді?", opts: ["Unit","E2E мобильді","API","Database"], ans: 1 },
+    { q: "Snapshot тест не?", opts: ["Performance тест","UI өзгерістерін бақылау","API тест","Unit тест"], ans: 1 },
+    { q: "Mock function не?", opts: ["Нақты функция","Тест үшін имитация","API","Database"], ans: 1 },
+    { q: "Test coverage нені өлшейді?", opts: ["Жылдамдық","Код қанша тестпен жабылған","Жад","Bundle"], ans: 1 },
+    { q: "@testing-library/react-native не?", opts: ["State management","Компонент тестілеу кітапхана","Navigation","API"], ans: 1 },
+    { q: "fireEvent.press() не?", opts: ["Нақты батырма басу","Тест ортасында батырма басу симуляция","API","Database"], ans: 1 },
+    { q: "describe() Jest-те не?", opts: ["API сипаттама","Тест сюитасын топтастыру","Component","State"], ans: 1 }
+  ],
+  [
+    { q: "React Native Bridge не?", opts: ["UI жасайды","JS пен Native арасындағы байланыс","Database","State"], ans: 1 },
+    { q: "React.memo не?", opts: ["Жад бөлу","Артық рендерлерді болдырмау","Animation","API"], ans: 1 },
+    { q: "useMemo не?", opts: ["Жад сақтау","Есептеу нәтижесін кэштеу","Navigation","State"], ans: 1 },
+    { q: "useCallback не?", opts: ["API","Функцияны кэштеу","State","Widget"], ans: 1 },
+    { q: "FlatList-тің getItemLayout не береді?", opts: ["Стиль","Жылдам scroll өнімділік","API","State"], ans: 1 },
+    { q: "Hermes JavaScript engine не?", opts: ["Browser engine","React Native-тің оңтайландырылған JS engine","Server","IDE"], ans: 1 },
+    { q: "Bundle size азайту не береді?", opts: ["Тек код тазалық","Жылдам жүктелу","Жад","Батарея"], ans: 1 },
+    { q: "Lazy loading не?", opts: ["Барлығын бірден жүктеу","Керек кезде жүктеу","Cache жою","API"], ans: 1 },
+    { q: "Memory leak деген не?", opts: ["Деректер жоғалу","Жад босатылмай қалу","API қате","Crash"], ans: 1 },
+    { q: "Flipper не?", opts: ["Animation library","React Native debug инструменті","State","Router"], ans: 1 }
+  ],
+  [
+    { q: "App Store-ға жариялау үшін не керек?", opts: ["Google Account","Apple Developer Program","GitHub","Amazon"], ans: 1 },
+    { q: "Google Play тіркелу бір реттік төлемі?", opts: ["$10","$25","$50","$99"], ans: 1 },
+    { q: "AAB неден айырмашылығы APK-дан?", opts: ["Жоқ айырма","Google optimize ете алады","Кішірек","Жылдам"], ans: 1 },
+    { q: "Fastlane не?", opts: ["Game engine","CI/CD автоматизация инструменті","Database","API"], ans: 1 },
+    { q: "ASO нені білдіреді?", opts: ["App Security Optimization","App Store Optimization","Advanced Search Option","Android System Output"], ans: 1 },
+    { q: "App Store Review қанша уақыт?", opts: ["1-3 сағат","1-3 жұмыс күні","1-3 апта","1-3 ай"], ans: 1 },
+    { q: "Keystore файлы Android-те не?", opts: ["Database","Цифрлық қол сертификаты","State","Config"], ans: 1 },
+    { q: "Privacy Policy неге міндетті?", opts: ["Дизайн","Пайдаланушы деректері туралы заң талабы","Performance","ASO"], ans: 1 },
+    { q: "App Icon өлшемі App Store үшін?", opts: ["512x512","1024x1024","256x256","2048x2048"], ans: 1 },
+    { q: "Crash-free rate минимум мақсаты?", opts: ["90%","95%","99%","100%"], ans: 2 }
+  ],
+  [
+    { q: "TensorFlow Lite не?", opts: ["Server AI","Мобильді AI инференс фреймворкі","Database","UI"], ans: 1 },
+    { q: "ARKit кімдікі?", opts: ["Google","Microsoft","Apple","Meta"], ans: 2 },
+    { q: "ARCore кімдікі?", opts: ["Apple","Microsoft","Meta","Google"], ans: 3 },
+    { q: "LLM нені білдіреді?", opts: ["Low Level Machine","Large Language Model","Linux Language Module","Linked List Memory"], ans: 1 },
+    { q: "On-device AI-дың артықшылығы?", opts: ["Бұлтта жылдам","Интернетсіз жұмыс, жеке деректер","Арзан","Басқа"], ans: 1 },
+    { q: "Core ML кімдікі?", opts: ["Google","Samsung","Apple","Meta"], ans: 2 },
+    { q: "ViroReact не?", opts: ["State management","React Native AR/VR кітапхана","Database","API"], ans: 1 },
+    { q: "Generative AI нені жасайды?", opts: ["Деректер базасы","Жаңа мазмұн генерациялайды","Маршруттайды","Тестілейді"], ans: 1 },
+    { q: "Apple Vision Pro технологиясы?", opts: ["AR only","VR only","Mixed Reality / Spatial Computing","AI only"], ans: 3 },
+    { q: "Edge AI деген не?", opts: ["Cloud AI","Бұлтсыз, жергілікті AI орындау","Server AI","Hybrid AI"], ans: 1 }
+  ]
+];
+
+// ================================================================
+// APP STATE
+// ================================================================
+let currentUser = null;
+let currentSection = 0;
+let currentView = 'home'; // home, lecture, seminar1, seminar2
+let quizState = {};
+
+// ================================================================
+// AUTH
+// ================================================================
+function openModal(tab) {
+  document.getElementById('auth-modal').classList.add('open');
+  switchTab(tab);
+}
+function closeModal() {
+  document.getElementById('auth-modal').classList.remove('open');
+}
+function switchTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  document.getElementById('form-login').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('form-register').style.display = tab === 'register' ? '' : 'none';
+}
+function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-pass').value;
+  if (!email || !pass) { showToast('Email мен парольді енгізіңіз'); return; }
+  const users = JSON.parse(localStorage.getItem('edu_users') || '{}');
+  if (!users[email] || users[email].pass !== pass) { showToast('Қате email немесе пароль'); return; }
+  currentUser = users[email];
+  updateAuthUI();
+  closeModal();
+  showToast(`Сәлем, ${currentUser.name}! 👋`);
+}
+function doRegister() {
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const pass = document.getElementById('reg-pass').value;
+  if (!name || !email || !pass) { showToast('Барлық өрістерді толтырыңыз'); return; }
+  if (pass.length < 6) { showToast('Пароль кемінде 6 символ болуы керек'); return; }
+  const users = JSON.parse(localStorage.getItem('edu_users') || '{}');
+  if (users[email]) { showToast('Бұл email тіркелген'); return; }
+  users[email] = { name, email, pass };
+  localStorage.setItem('edu_users', JSON.stringify(users));
+  currentUser = users[email];
+  updateAuthUI();
+  closeModal();
+  showToast(`Тіркелу сәтті! Сәлем, ${name}! 🎉`);
+}
+function logout() {
+  currentUser = null;
+  updateAuthUI();
+  showHome();
+  showToast('Шықтыңыз');
+}
+function updateAuthUI() {
+  const authDiv = document.getElementById('nav-auth');
+  const userDiv = document.getElementById('user-info');
+  if (currentUser) {
+    authDiv.style.display = 'none';
+    userDiv.style.display = 'flex';
+    document.getElementById('user-name-display').textContent = currentUser.name;
+    document.getElementById('user-avatar').textContent = currentUser.name[0].toUpperCase();
+  } else {
+    authDiv.style.display = 'flex';
+    userDiv.style.display = 'none';
+  }
+}
+
+// ================================================================
+// NAVIGATION
+// ================================================================
+function showHome() {
+  document.getElementById('home-page').style.display = '';
+  document.getElementById('app-page').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+function scrollToCurriculum() {
+  document.getElementById('curriculum').scrollIntoView({ behavior: 'smooth' });
+}
+function loadSection(idx, view) {
+  if (!currentUser) { openModal('register'); return; }
+  currentSection = idx;
+  currentView = view;
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('app-page').style.display = '';
+  window.scrollTo(0, 0);
+  renderApp();
+}
+
+// ================================================================
+// RENDER APP
+// ================================================================
+function renderApp() {
+  const s = SECTIONS[currentSection];
+  document.getElementById('breadcrumb-section').textContent = `Бөлім ${s.num}: ${s.title}`;
+  document.getElementById('breadcrumb-type').textContent = currentView === 'lecture' ? 'Лекция' : (currentView === 'sem1' ? 'Семинар 1' : 'Семинар 2');
+  document.getElementById('app-title').textContent = currentView === 'lecture' ? `${s.icon} Лекция ${s.num}: ${s.title}` : `📝 ${SEMINARS[currentSection][currentView === 'sem1' ? 0 : 1].title}`;
+  
+  const metaTypes = { lecture: [{dot:'dot-yellow',label:'Лекция'},{dot:'dot-blue',label:'~60 мин'},{dot:'dot-green',label:`${currentSection+1}/15`}], sem1: [{dot:'dot-blue',label:'Семинар 1'},{dot:'dot-yellow',label:'Тапсырмалар + Тест'},{dot:'dot-green',label:`${currentSection+1}/15`}], sem2: [{dot:'dot-blue',label:'Семинар 2'},{dot:'dot-yellow',label:'Тапсырмалар + Тест'},{dot:'dot-green',label:`${currentSection+1}/15`}] };
+  document.getElementById('app-header-meta').innerHTML = (metaTypes[currentView]||metaTypes.lecture).map(m=>`<div class="app-meta-tag"><div class="dot ${m.dot}"></div>${m.label}</div>`).join('');
+  
+  renderSidebar();
+  renderContent();
+}
+
+function renderSidebar() {
+  let html = '';
+  SECTIONS.forEach((s, i) => {
+    html += `<div class="sidebar-section">
+      <div class="sidebar-section-title">Бөлім ${s.num}</div>
+      <div class="sidebar-item ${currentSection===i && currentView==='lecture' ? 'active' : ''}" onclick="loadSection(${i},'lecture')">
+        <span class="sidebar-item-icon">${s.icon}</span>
+        <span class="sidebar-item-text">Лекция ${s.num}</span>
+      </div>
+      <div class="sidebar-item ${currentSection===i && currentView==='sem1' ? 'active' : ''}" onclick="loadSection(${i},'sem1')">
+        <span class="sidebar-item-icon">📝</span>
+        <span class="sidebar-item-text">Семинар ${s.num}.1</span>
+      </div>
+      <div class="sidebar-item ${currentSection===i && currentView==='sem2' ? 'active' : ''}" onclick="loadSection(${i},'sem2')">
+        <span class="sidebar-item-icon">🎯</span>
+        <span class="sidebar-item-text">Семинар ${s.num}.2</span>
+      </div>
+    </div>`;
+  });
+  document.getElementById('sidebar').innerHTML = html;
+}
+
+function renderContent() {
+  const area = document.getElementById('content-area');
+  if (currentView === 'lecture') {
+    area.innerHTML = `<div class="lecture-content">${LECTURE_CONTENT[currentSection]}</div>${renderNavBtns()}`;
+  } else {
+    const semIdx = currentView === 'sem1' ? 0 : 1;
+    const sem = SEMINARS[currentSection][semIdx];
+    area.innerHTML = `<div class="seminar-content">${renderSeminarContent(sem, semIdx)}</div>${renderNavBtns()}`;
+    initQuiz(currentSection, semIdx);
+  }
+}
+
+function renderSeminarContent(sem, semIdx) {
+  const quizIdx = currentSection;
+  let html = `<h2>${sem.title}</h2>`;
+  
+  sem.tasks.forEach(task => {
+    const diffClass = { easy:'diff-easy', med:'diff-med', hard:'diff-hard' }[task.difficulty];
+    const diffLabel = { easy:'Оңай', med:'Орташа', hard:'Күрделі' }[task.difficulty];
+    html += `<div class="task-card">
+      <div class="task-header">
+        <div class="task-num">${task.num}</div>
+        <div>
+          <div class="task-title">${task.title}</div>
+          <span class="task-diff ${diffClass}">${diffLabel}</span>
+        </div>
+      </div>
+      <div class="task-body"><p>${task.body}</p></div>
+      <div class="task-steps">
+        <strong style="font-size:.85rem;color:var(--dark);">📋 Орындау қадамдары:</strong>
+        <ol>${task.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+      </div>
+    </div>`;
+  });
+  
+  // Quiz
+  const questions = QUIZZES[quizIdx] || QUIZZES[0];
+  const qId = `quiz-${quizIdx}-${semIdx}`;
+  html += `<div class="quiz-container">
+    <div class="quiz-header">
+      <div class="quiz-icon">🧠</div>
+      <div>
+        <div class="quiz-title">Білім тесті</div>
+        <div class="quiz-subtitle">Лекция ${quizIdx+1} бойынша 10 сұрақ</div>
+      </div>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qpf-${qId}" style="width:10%"></div></div>
+    ${questions.map((q, qi) => `
+      <div class="quiz-question ${qi===0?'active':''}" id="qq-${qId}-${qi}">
+        <div class="question-num">Сұрақ ${qi+1} / ${questions.length}</div>
+        <div class="question-text">${q.q}</div>
+        <div class="options-list">
+          ${q.opts.map((o,oi)=>`
+            <button class="option-btn" id="opt-${qId}-${qi}-${oi}" onclick="selectOption('${qId}',${qi},${oi},${q.ans})">
+              <span class="option-letter">${['A','B','C','D'][oi]}</span>${o}
+            </button>`).join('')}
+        </div>
+      </div>`).join('')}
+    <div class="quiz-result" id="qr-${qId}">
+      <div class="quiz-score-circle" id="qsc-${qId}" style="--pct:0%">
+        <div class="quiz-score-inner">
+          <span class="quiz-score-pct" id="qsp-${qId}">0%</span>
+          <span class="quiz-score-label">НӘТИЖЕ</span>
+        </div>
+      </div>
+      <div class="quiz-result-title" id="qrt-${qId}"></div>
+      <div class="quiz-result-desc" id="qrd-${qId}"></div>
+      <button class="btn-quiz-retry" onclick="retryQuiz('${qId}')">🔄 Қайта тапсыру</button>
+    </div>
+    <div class="quiz-nav">
+      <span style="font-size:.82rem;color:#6B7A8D;" id="qstatus-${qId}">Жауапты таңдаңыз</span>
+      <button class="btn-quiz-next" id="qnext-${qId}" onclick="nextQuestion('${qId}')" disabled>Келесі →</button>
+    </div>
+  </div>`;
+  
+  return html;
+}
+
+// ================================================================
+// QUIZ LOGIC
+// ================================================================
+function initQuiz(secIdx, semIdx) {
+  const qId = `quiz-${secIdx}-${semIdx}`;
+  quizState[qId] = { current: 0, answers: [], score: 0, answered: false };
+}
+
+function selectOption(qId, qi, oi, ans) {
+  const state = quizState[qId];
+  if (state.answered) return;
+  state.answered = true;
+  state.answers[qi] = oi;
+  if (oi === ans) state.score++;
+  
+  const opts = document.querySelectorAll(`[id^="opt-${qId}-${qi}-"]`);
+  opts.forEach((btn, i) => {
+    if (i === ans) btn.classList.add('correct');
+    else if (i === oi && oi !== ans) btn.classList.add('wrong');
+  });
+  
+  document.getElementById(`qstatus-${qId}`).textContent = oi === ans ? '✅ Дұрыс!' : `❌ Жауап: ${['A','B','C','D'][ans]}`;
+  document.getElementById(`qnext-${qId}`).disabled = false;
+}
+
+function nextQuestion(qId) {
+  const state = quizState[qId];
+  const questions = QUIZZES[parseInt(qId.split('-')[1])];
+  if (!state.answered) return;
+  
+  state.answered = false;
+  state.current++;
+  
+  if (state.current >= questions.length) {
+    showQuizResult(qId, state.score, questions.length);
+    return;
+  }
+  
+  document.getElementById(`qq-${qId}-${state.current - 1}`).classList.remove('active');
+  document.getElementById(`qq-${qId}-${state.current}`).classList.add('active');
+  document.getElementById(`qpf-${qId}`).style.width = `${((state.current+1)/questions.length)*100}%`;
+  document.getElementById(`qstatus-${qId}`).textContent = 'Жауапты таңдаңыз';
+  document.getElementById(`qnext-${qId}`).disabled = true;
+}
+
+function showQuizResult(qId, score, total) {
+  document.querySelectorAll(`[id^="qq-${qId}-"]`).forEach(el => el.style.display = 'none');
+  document.getElementById(`qr-${qId}`).style.display = 'block';
+  document.getElementById(`qnext-${qId}`).style.display = 'none';
+  
+  const pct = Math.round((score/total)*100);
+  document.getElementById(`qpf-${qId}`).style.width = '100%';
+  document.getElementById(`qsp-${qId}`).textContent = `${pct}%`;
+  document.getElementById(`qsc-${qId}`).style.setProperty('--pct', `${pct*3.6}deg`);
+  document.getElementById(`qsc-${qId}`).style.background = `conic-gradient(var(--yellow) ${pct*3.6}deg, rgba(21,101,192,0.12) 0%)`;
+  
+  const msgs = score >= 9 ? ['Тамаша! 🏆', 'Лекция материалын өте жақсы меңгердіңіз!'] :
+               score >= 7 ? ['Жақсы! 👍', 'Материалды жақсы меңгердіңіз. Аздаған тақырыптарды қайталаңыз.'] :
+               score >= 5 ? ['Қолайлы 📚', 'Лекцияны қайта оқыңыз, кейбір тақырыптарды толық меңгерлеңіз.'] :
+               ['Жақсарту керек 💪', 'Лекцияны мұқият қайта оқып, тестті тапсырыңыз.'];
+  
+  document.getElementById(`qrt-${qId}`).textContent = `${score}/${total} — ${msgs[0]}`;
+  document.getElementById(`qrd-${qId}`).textContent = msgs[1];
+  document.getElementById(`qstatus-${qId}`).textContent = `Нәтиже: ${score}/${total} (${pct}%)`;
+  showToast(`Тест аяқталды: ${score}/${total} дұрыс жауап!`);
+}
+
+function retryQuiz(qId) {
+  const secIdx = parseInt(qId.split('-')[1]);
+  const semIdx = parseInt(qId.split('-')[2]);
+  initQuiz(secIdx, semIdx);
+  
+  const questions = QUIZZES[secIdx];
+  document.getElementById(`qr-${qId}`).style.display = 'none';
+  document.getElementById(`qnext-${qId}`).style.display = '';
+  document.getElementById(`qnext-${qId}`).disabled = true;
+  
+  questions.forEach((q, qi) => {
+    const qEl = document.getElementById(`qq-${qId}-${qi}`);
+    if (qEl) {
+      qEl.style.display = '';
+      qEl.classList.toggle('active', qi === 0);
+    }
+    q.opts.forEach((o, oi) => {
+      const btn = document.getElementById(`opt-${qId}-${qi}-${oi}`);
+      if (btn) btn.className = 'option-btn';
+    });
+  });
+  
+  document.getElementById(`qpf-${qId}`).style.width = '10%';
+  document.getElementById(`qstatus-${qId}`).textContent = 'Жауапты таңдаңыз';
+}
+
+function renderNavBtns() {
+  const views = ['lecture', 'sem1', 'sem2'];
+  const vi = views.indexOf(currentView);
+  let prevLabel = '', prevAction = '', nextLabel = '', nextAction = '';
+  
+  if (vi > 0) {
+    prevLabel = vi === 1 ? `← Лекция ${currentSection+1}` : `← Семинар ${currentSection+1}.1`;
+    prevAction = `loadSection(${currentSection},'${views[vi-1]}')`;
+  } else if (currentSection > 0) {
+    prevLabel = `← Бөлім ${currentSection}`;
+    prevAction = `loadSection(${currentSection-1},'sem2')`;
+  }
+  
+  if (vi < 2) {
+    nextLabel = vi === 0 ? `Семинар ${currentSection+1}.1 →` : `Семинар ${currentSection+1}.2 →`;
+    nextAction = `loadSection(${currentSection},'${views[vi+1]}')`;
+  } else if (currentSection < 14) {
+    nextLabel = `Бөлім ${currentSection+2} →`;
+    nextAction = `loadSection(${currentSection+1},'lecture')`;
+  }
+  
+  return `<div class="content-nav-btns">
+    ${prevLabel ? `<button class="btn-content-nav btn-prev" onclick="${prevAction}">${prevLabel}</button>` : ''}
+    ${nextLabel ? `<button class="btn-content-nav btn-next" onclick="${nextAction}">${nextLabel}</button>` : ''}
+  </div>`;
+}
+
+// ================================================================
+// MODULES GRID
+// ================================================================
+function renderModulesGrid() {
+  const grid = document.getElementById('modules-grid');
+  if (!grid) return;
+  grid.innerHTML = SECTIONS.map((s, i) => `
+    <div class="module-card" onclick="loadSection(${i},'lecture')">
+      <div class="module-number">// БӨЛІМ ${String(i+1).padStart(2,'0')}</div>
+      <div class="module-title">${s.icon} ${s.title}</div>
+      <div class="module-meta">
+        <div class="module-tag yellow">📚 1 лекция</div>
+        <div class="module-tag blue">📝 2 семинар</div>
+        <div class="module-tag">🎯 10 тест</div>
+      </div>
+    </div>`).join('');
+}
+
+// ================================================================
+// TOAST
+// ================================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ================================================================
+// INIT
+// ================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderModulesGrid();
+  document.getElementById('auth-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+});
+</script>
+</body>
+</html>
